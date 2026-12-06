@@ -22,7 +22,7 @@ export interface IDonationStats {
 @Injectable({ providedIn: 'root' })
 export class DonationService {
   protected http = inject(HttpClient);
-  protected resourceUrl = inject(ApiConfigService).buildApiUrl('auth', 'donation');
+  protected resourceUrl = inject(ApiConfigService).buildApiUrl('auth/v1', 'donation');
 
   /**
    * Save a donation.

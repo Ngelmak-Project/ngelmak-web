@@ -10,7 +10,7 @@ export class UserService {
   protected http = inject(HttpClient);
   protected applicationConfigService = inject(ApiConfigService);
 
-  protected resourceUrl = this.applicationConfigService.buildApiUrl('auth', 'me');
+  protected resourceUrl = this.applicationConfigService.buildApiUrl('auth/v1', 'me');
 
   /**
    * Get user profile information of the connected user.

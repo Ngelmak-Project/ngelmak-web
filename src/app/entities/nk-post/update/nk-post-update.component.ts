@@ -9,10 +9,10 @@ import { FilePickerComponent } from 'app/entities/nk-file/file-picker/file-picke
 import { ImageViewerComponent } from 'app/entities/nk-file/image-viewer/image-viewer.component';
 import { AlertService } from 'app/shared/alert/alert.service';
 import { fadeInOutDown400ms } from 'app/shared/animations/fade-in-out.animation';
+import { ChannelInitialsPipe } from 'app/shared/pipes/channel-initials.pipe';
 import SharedModule from 'app/shared/shared.module';
 import { finalize } from 'rxjs/operators';
 import { PostService } from './../nk-post.service';
-import { ChannelInitialsPipe } from 'app/shared/pipes/channel-initials.pipe';
 
 const initPost: IPost = {
   id: null,
@@ -113,6 +113,7 @@ export class PostUpdateComponent {
         this.postForm().reset({ ...initPost }); // reset post values.
         this.selectedFiles.set([]); // Clear selected files.
         this.onsaved.emit(res.body);
+        this.showDialog.set(false);
       },
       error: (error) => {
         this.alertService.addAlert({

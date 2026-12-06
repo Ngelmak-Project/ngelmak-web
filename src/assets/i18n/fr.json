@@ -355,6 +355,8 @@
           "navigation.week": "Cette semaine",
           "navigation.month": "Ce mois",
           "navigation.trending": "Tendances",
+          "empty.title": "Aucune publication pour le moment",
+          "empty.subtitle": "Soyez le premier à partager quelque chose sur ce canal.",
           "alerts": {
             "error": "Problème de chargement."
           }
@@ -406,6 +408,8 @@
         "update": {
           "pageTitle": "Ngelmak — Mise à jour du post",
           "title": "Créer une publication",
+          "composer.placeholder": "Partagez une astuce, une photo ou une réflexion...",
+          "composer.write": "Rédiger",
           "replyContext": {
             "replyingTo": "En réponse à"
           },

@@ -1,18 +1,26 @@
+import SharedModule from 'app/shared/shared.module';
 import { Component, effect, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ITEMS_PER_PAGE } from 'app/config/pagination.constants';
 import { IPostDTO } from 'app/entities/models/nk-post.model';
 import { AlertService } from 'app/shared/alert/alert.service';
 import { VisibleTriggerDirective } from 'app/shared/scrool-detection/visible-trigger.directive';
+import { SkeletonComponent } from 'app/shared/skeleton/skeleton.component';
 import { combineLatest, finalize, Subscription, tap } from 'rxjs';
 import { PostCardComponent } from '../../card/nk-post-card.component';
 import { PostService } from '../../nk-post.service';
 import { PostFeedStateService } from '../nk-post-feed-state.service';
-import { SkeletonComponent } from 'app/shared/skeleton/skeleton.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-post-feed-content.component',
-  imports: [PostCardComponent, VisibleTriggerDirective, SkeletonComponent],
+  imports: [
+    CommonModule,
+    SharedModule,
+    PostCardComponent,
+    VisibleTriggerDirective,
+    SkeletonComponent,
+  ],
   templateUrl: './post-feed-content.component.html',
 })
 export class PostFeedContentComponent implements OnInit, OnDestroy {
@@ -64,9 +72,9 @@ export class PostFeedContentComponent implements OnInit, OnDestroy {
             // Reset pagination
             this.page.set(1);
           }),
-          tap(() => this.loadAll(true)),
+          tap(() => this.loadAll(true))
         )
-        .subscribe(),
+        .subscribe()
     );
   }
 
@@ -104,7 +112,7 @@ export class PostFeedContentComponent implements OnInit, OnDestroy {
         finalize(() => {
           this.isLoading.set(false);
           this.state.finishSearch(); // CHILD tells parent “search finished”
-        }),
+        })
       )
       .subscribe({
         next: (res) => {

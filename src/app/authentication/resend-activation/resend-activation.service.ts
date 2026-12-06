@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class ForgetPasswordService {
   private http = inject(HttpClient);
-  private resourceUrl = inject(ApiConfigService).buildApiUrl('auth', 'activate/resend');
+  private resourceUrl = inject(ApiConfigService).buildApiUrl('auth/v1', 'activate/resend');
 
   /**
    * Resend activation email to the user.

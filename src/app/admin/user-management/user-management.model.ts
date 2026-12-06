@@ -11,8 +11,8 @@ export interface IUser {
   langKey?: string;
   imageUrl?: string;
   lastModifiedDate?: string; // ISO 8601 format
-  createdDate?: string;
-  deletedDate?: string | null;
+  createdAt?: string;
+  deletedAt?: string | null;
   certifiedDate?: string | null;
   certificationStatus: CertificationStatus;
   docType?: DocType;

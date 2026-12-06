@@ -11,8 +11,8 @@ import { IContactMessage, IUser } from './user-management.model';
 export class UserManagementService {
   private http = inject(HttpClient);
   private applicationConfigService = inject(ApiConfigService);
-  private userResourceUrl = this.applicationConfigService.buildApiUrl('auth', 'admin/users');
-  private managementResourceUrl = this.applicationConfigService.buildApiUrl('auth', 'admin');
+  private userResourceUrl = this.applicationConfigService.buildApiUrl('auth/v1', 'admin/users');
+  private managementResourceUrl = this.applicationConfigService.buildApiUrl('auth/v1', 'admin');
 
   /**
    * Find a user by id.

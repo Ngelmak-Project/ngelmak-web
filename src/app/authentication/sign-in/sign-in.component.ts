@@ -11,7 +11,6 @@ import { AlertService } from 'app/shared/alert/alert.service';
 import { PreferencesPanelComponent } from 'app/shared/preferences-panel/preferences-panel.component';
 import SharedModule from 'app/shared/shared.module';
 import { finalize } from 'rxjs';
-import { Capacitor } from '@capacitor/core';
 
 @Component({
   standalone: true,

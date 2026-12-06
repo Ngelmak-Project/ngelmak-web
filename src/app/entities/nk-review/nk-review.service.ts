@@ -52,7 +52,7 @@ export class ReviewService {
   // API
 
   protected http = inject(HttpClient);
-  protected resourceUrl = inject(ApiConfigService).buildApiUrl('core', 'reviews');
+  protected resourceUrl = inject(ApiConfigService).buildApiUrl('core/v1', 'reviews');
 
   create(review: IReview): Observable<EntityResponseType> {
     return this.http.post<IReview>(this.resourceUrl, review, { observe: 'response' });

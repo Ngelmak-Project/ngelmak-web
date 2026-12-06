@@ -1,234 +1,160 @@
 @if (activeChannel()) {
-<div class="w-full max-w-2xl mx-auto">
-  <div
-    class="transition-all duration-200 border border-gray-200 rounded-none shadow-sm bg-gray-50 md:rounded-2xl dark:bg-gray-900 dark:border-gray-700 hover:shadow-md"
-  >
-    <div class="flex items-center gap-2 px-4 py-3">
-      <!-- Avatar -->
-      <div
-        class="flex items-center justify-center text-sm font-bold text-white rounded-full shadow-md w-11 h-11 bg-gradient-to-br from-blue-400 to-indigo-600"
-      >
+<div class="relative">
+
+  <!-- Composer Trigger -->
+  <div class="rounded-2xl border border-gray-200 bg-white p-3 shadow-sm transition-all hover:shadow-md
+              dark:border-slate-800 dark:bg-slate-900">
+    <div class="flex items-center gap-3">
+
+      <!-- Avatar: Clean, consistent, no gradient -->
+      <div class="shrink-0 flex items-center justify-center rounded-full shadow-sm w-11 h-11 overflow-hidden
+                  bg-gray-100 text-gray-600 dark:bg-slate-800 dark:text-gray-300">
         @if (activeChannel().avatar) {
-        <img [src]="activeChannel().avatar" class="object-cover w-full h-full" />
+        <img [src]="activeChannel().avatar" src="https://i.pravatar.cc/64?img=12" alt="Avatar"
+          class="object-cover w-full h-full" />
         } @else {
-        {{ activeChannel() | channelInitials }}
+        <span class="text-sm font-bold">{{ activeChannel() | channelInitials }}</span>
         }
       </div>
 
-      <!-- Input -->
-      <button
-        (click)="showDialog.set(true)"
-        class="flex-1 px-5 py-2 text-sm text-left text-gray-500 transition-all duration-200 bg-white border-2 border-transparent rounded-full dark:text-gray-400 dark:bg-gray-800 hover:border-blue-300 dark:hover:border-blue-600 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:border-blue-500"
-      >
-        {{ placeholder | translate }}
+      <!-- Placeholder Button -->
+      <button (click)="showDialog.set(true)"
+        class="flex-1 rounded-full border border-gray-200 bg-gray-50 px-4 py-2.5 text-left text-sm text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700
+               dark:border-slate-700 dark:bg-slate-800 dark:text-gray-400 dark:hover:bg-slate-700 dark:hover:text-gray-200"
+        translate="ngelmakTranslation.entities.post.update.composer.placeholder">
+        Share a tip, photo or thought…
       </button>
 
-      <!-- Quick action icon -->
-      <button
-        (click)="showDialog.set(true)"
-        class="flex-shrink-0 p-2.5 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors duration-200"
-        title="Add photo or video"
-      >
-        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-          <path
-            d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"
-          />
+      <!-- Write Button: Brand Green -->
+      <button (click)="showDialog.set(true)" class="shrink-0 flex items-center gap-2 rounded-full bg-green-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-green-700
+               dark:bg-green-500 dark:hover:bg-green-400 dark:text-slate-950">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M12 5v14M5 12h14" />
         </svg>
+        <span class="hidden sm:inline" translate="ngelmakTranslation.entities.post.update.composer.write">Write</span>
       </button>
     </div>
   </div>
-</div>
-}@else {
-<!-- Login Prompt - Beautiful Alert -->
-<div
-  *hasNoAuthority="'ROLE_USER'"
-  class="px-6 py-5 transition-all duration-300 border-t border-blue-200 bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-950/40 dark:to-cyan-950/40 dark:border-blue-800/60"
->
-  <div class="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
-    <div class="flex items-start gap-3">
-      <div class="flex-shrink-0 p-2 bg-blue-100 rounded-lg dark:bg-blue-900/40">
-        <svg
-          class="w-5 h-5 text-blue-600 dark:text-blue-400"
-          fill="currentColor"
-          viewBox="0 0 20 20"
-        >
-          <path
-            fill-rule="evenodd"
-            d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
-            clip-rule="evenodd"
-          />
-        </svg>
-      </div>
-      <div>
-        <p
-          translate="ngelmakTranslation.entities.post.update.unauthenticated.title"
-          class="text-sm font-semibold text-blue-900 dark:text-blue-100"
-        ></p>
-        <p
-          translate="ngelmakTranslation.entities.post.update.unauthenticated.description"
-          class="text-xs text-blue-800/75 dark:text-blue-200/70 mt-0.5"
-        ></p>
-      </div>
-    </div>
-    <a
-      [translate]="'ngelmakTranslation.entities.post.update.unauthenticated.signIn'"
-      routerLink="/sign-in"
-      class="flex-shrink-0 px-5 py-2 text-sm font-semibold text-white transition-colors duration-200 bg-blue-600 rounded-lg shadow-sm dark:bg-blue-600 hover:bg-blue-700 dark:hover:bg-blue-500 hover:shadow-md whitespace-nowrap"
-    >
-      Sign In
-    </a>
+
+  <!-- Modal Dialog: Centered, Backdrop -->
+  @if (showDialog() && activeChannel()) {
+  <!-- Backdrop -->
+  <div class="fixed inset-0 z-50 bg-gray-900/50 backdrop-blur-sm dark:bg-black/60" (click)="showDialog.set(false)">
   </div>
-</div>
-}
 
-<!-- Modal Dialog -->
-@if (showDialog() && activeChannel()) {
-<!-- Modal -->
-<div @fadeInOutDown class="fixed inset-0 z-50 flex items-center justify-center p-4">
-  <div
-    class="w-full md:max-w-2xl max-h-[90vh] bg-white dark:bg-gray-900 rounded-3xl md:rounded-2xl shadow-2xl flex flex-col overflow-hidden"
-    (click)="$event.stopPropagation()"
-  >
-    <!-- Header - Always Visible -->
-    <div
-      class="flex items-center justify-between flex-shrink-0 px-6 py-3 border-b border-gray-200 dark:border-gray-700"
-    >
-      <h2
-        translate="ngelmakTranslation.entities.post.update.title"
-        class="text-lg font-bold text-gray-900 dark:text-gray-100"
-      >
-        Créer une publication
-      </h2>
-      <button
-        (click)="showDialog.set(false)"
-        class="p-2 text-gray-400 transition-colors rounded-lg hover:text-gray-600 dark:hover:text-gray-300"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M6 18L18 6M6 6l12 12"
-          />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Content - Flex Column, Not Scrollable -->
-    <div class="flex flex-col flex-1 min-h-0">
-      <!-- User Info -->
+  <!-- Modal Content -->
+  <div @fadeInOutDown class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="relative flex flex-col w-full max-w-2xl max-h-[90vh] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl
+                  dark:border-slate-800 dark:bg-slate-900">
+      <!-- Header -->
       <div
-        class="flex items-center flex-shrink-0 gap-3 px-6 py-3 border-b border-gray-100 dark:border-gray-800"
-      >
-        <!-- Avatar -->
+        class="flex items-center justify-between flex-shrink-0 px-6 py-4 border-b border-gray-200 dark:border-slate-800">
+        <h2 translate="ngelmakTranslation.entities.post.update.title"
+          class="text-lg font-bold text-gray-900 dark:text-gray-100">
+          Créer une publication
+        </h2>
+        <button (click)="showDialog.set(false)" class="p-2 text-gray-400 rounded-lg transition-colors hover:bg-gray-100 hover:text-gray-600
+                   dark:hover:bg-slate-800 dark:hover:text-gray-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="flex flex-col flex-1 min-h-0">
+
+        <!-- User / Visibility Row -->
         <div
-          class="flex items-center justify-center text-sm font-bold text-white rounded-full shadow-md w-11 h-11 bg-gradient-to-br from-blue-400 to-indigo-600"
-        >
-          @if (activeChannel().avatar) {
-          <img [src]="activeChannel().avatar" class="object-cover w-full h-full" />
-          } @else {
-          {{ activeChannel() | channelInitials }}
-          }
-        </div>
-        <div class="inline-flex items-center flex-1 gap-2">
-          <p class="text-xl font-semibold text-gray-900 md:text-2xl dark:text-gray-100">
-            {{ activeChannel()?.name }}
-          </p>
-          <button
-            type="button"
-            (click)="toggleVisibility()"
-            [attr.aria-pressed]="postModel().visible"
-            class="mt-1 inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium border transition-all"
-            [ngClass]="{
-              'bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800': postModel().visible,
-              'bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800': !postModel().visible,
-            }"
-          >
+          class="flex items-center justify-between gap-3 flex-shrink-0 px-6 py-4 border-b border-gray-100 dark:border-slate-800">
+          <div class="flex items-center gap-3">
+            <!-- Avatar -->
+            <div class="flex items-center justify-center rounded-full shadow-sm w-11 h-11 overflow-hidden
+                          bg-gray-100 text-gray-600 dark:bg-slate-800 dark:text-gray-300">
+              @if (activeChannel().avatar) {
+              <img [src]="activeChannel().avatar" class="object-cover w-full h-full" />
+              } @else {
+              <span class="text-sm font-bold">{{ activeChannel() | channelInitials }}</span>
+              }
+            </div>
+            <!-- Name -->
+            <p class="text-lg font-semibold text-gray-900 dark:text-gray-100 truncate max-w-[200px] md:max-w-md">
+              {{ activeChannel()?.name }}
+            </p>
+          </div>
+
+          <!-- Visibility Toggle -->
+          <button type="button" (click)="toggleVisibility()" [attr.aria-pressed]="postModel().visible"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors
+                     focus:outline-none focus:ring-2 focus:ring-green-500/50
+                     [ngClass]
+                     (postModel().visible
+                      ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800'
+                      : 'bg-gray-50 dark:bg-slate-800 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-slate-700')">
             <span>{{ postModel().visible ? '🌍' : '🔒' }}</span>
             <span>{{ postModel().visible ? 'Public' : 'Private' }}</span>
           </button>
         </div>
-      </div>
 
-      <!-- Textarea - Grows, No Scroll -->
-      <div class="flex-shrink-0 px-6 py-4">
-        <textarea
-          [field]="postForm.content"
-          id="content"
-          rows="5"
-          class="w-full text-xl font-light text-gray-900 placeholder-gray-400 bg-transparent border-0 outline-none resize-none dark:text-gray-100 dark:placeholder-gray-500"
-          [placeholder]="placeholder | translate"
-        ></textarea>
+        <!-- Textarea -->
+        <div class="flex-shrink-0 px-6 py-4">
+          <textarea [field]="postForm.content" id="content" rows="5"
+            class="w-full text-xl font-light text-gray-900 placeholder-gray-400 bg-transparent border-0 outline-none resize-none focus:ring-0 dark:text-gray-100 dark:placeholder-gray-500"
+            [placeholder]="placeholder | translate"></textarea>
 
-        <!-- Character count -->
-        <div
-          translate="ngelmakTranslation.entities.post.update.content.characterCount"
-          [translateParams]="{ count: postModel().content.length }"
-          class="mt-2 text-xs text-gray-500 dark:text-gray-400"
-        ></div>
-      </div>
-
-      <!-- Image Preview Grid - Only This Scrolls -->
-      <div class="flex-1 px-6 overflow-y-auto">
-        <app-image-viewer [images]="selectedFiles()" (ondelete)="removeFile($event)" />
-      </div>
-    </div>
-
-    <!-- Footer - Always Visible -->
-    <div
-      class="flex-shrink-0 px-6 py-3 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50"
-    >
-      <div class="flex items-center justify-between gap-3">
-        <!-- Quick actions -->
-        <div class="flex items-center gap-1">
-          <app-file-picker
-            [allowMultiple]="true"
-            [isDisabled]="isSaving()"
-            [fileCategories]="['image']"
-            (filesSelected)="addFiles($event)"
-          />
+          <div translate="ngelmakTranslation.entities.post.update.content.characterCount"
+            [translateParams]="{ count: postModel().content.length }"
+            class="mt-2 text-xs text-gray-400 dark:text-gray-500"></div>
         </div>
 
-        <!-- Publish button -->
-        <button
-          (click)="publishPost()"
-          [disabled]="postForm().invalid() || isSaving() || !activeChannel()"
-          class="flex items-center gap-2 px-5 py-2 text-sm font-semibold text-white transition-colors bg-blue-600 rounded-lg hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed"
-        >
-          @if (isSaving()) {
-          <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-            <circle
-              class="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              stroke-width="4"
-            ></circle>
-            <path
-              class="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            ></path>
-          </svg>
-          } @else {
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-            <path
-              d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5.951-1.429 5.951 1.429a1 1 0 001.169-1.409l-7-14z"
-            />
-          </svg>
-          }
-          <span>
-            {{
-              post()?.id
-                ? ('ngelmakTranslation.entities.post.update.actions.update' | translate)
-                : ('ngelmakTranslation.entities.post.update.actions.publish' | translate)
-            }}
-          </span>
-        </button>
+        <!-- Image Preview (Scrollable) -->
+        <div class="flex-1 px-6 overflow-y-auto">
+          <app-image-viewer [images]="selectedFiles()" (ondelete)="removeFile($event)" />
+        </div>
       </div>
+
+      <!-- Footer -->
+      <div
+        class="flex-shrink-0 px-6 py-4 border-t border-gray-200 bg-gray-50 dark:border-slate-800 dark:bg-slate-900/50">
+        <div class="flex items-center justify-between gap-3">
+
+          <!-- File Picker -->
+          <div class="flex items-center">
+            <app-file-picker [allowMultiple]="true" [isDisabled]="isSaving()" [fileCategories]="['image']"
+              (filesSelected)="addFiles($event)" />
+          </div>
+
+          <!-- Publish Button -->
+          <button (click)="publishPost()" [disabled]="postForm().invalid() || isSaving() || !activeChannel()"
+            class="flex items-center gap-2 px-6 py-2.5 text-sm font-semibold text-white rounded-lg shadow-sm transition-colors
+                     bg-green-600 hover:bg-green-700 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed
+                     dark:bg-green-500 dark:hover:bg-green-400 dark:text-slate-950 dark:disabled:bg-slate-800 dark:disabled:text-gray-500">
+            @if (isSaving()) {
+            <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+              </path>
+            </svg>
+            } @else {
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5.951-1.429 5.951 1.429a1 1 0 001.169-1.409l-7-14z">
+              </path>
+            </svg>
+            }
+            <span>
+              {{ post()?.id
+              ? ('ngelmakTranslation.entities.post.update.actions.update' | translate)
+              : ('ngelmakTranslation.entities.post.update.actions.publish' | translate)
+              }}
+            </span>
+          </button>
+        </div>
+      </div>
+
     </div>
   </div>
+  }
 </div>
-
 }

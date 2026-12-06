@@ -26,7 +26,7 @@ export class ContactFormComponent {
   contactModel = signal(initContactModel);
   alertService = inject(AlertService);
   private http = inject(HttpClient);
-  private resourceUrl = inject(ApiConfigService).buildApiUrl('auth', 'contact');
+  private resourceUrl = inject(ApiConfigService).buildApiUrl('auth/v1', 'contact');
 
   contactForm = form(this.contactModel, (p) => {
     email(p.email, { message: 'ngelmakTranslation.pages.contact.form.email.invalid' });

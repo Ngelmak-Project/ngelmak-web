@@ -32,7 +32,7 @@ export class ChannelService {
   private _prevAuth = signal<Authentication | null>(null);
 
   private http = inject(HttpClient);
-  private resourceUrl = inject(ApiConfigService).buildApiUrl('core', 'channels');
+  private resourceUrl = inject(ApiConfigService).buildApiUrl('core/v1', 'channels');
   private stateStorageService = inject(StateStorageService);
 
   constructor() {

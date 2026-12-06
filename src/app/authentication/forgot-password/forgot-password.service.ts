@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class ForgetPasswordService {
   private http = inject(HttpClient);
-  private resourceUrl = inject(ApiConfigService).buildApiUrl('auth', 'password-reset/init');
+  private resourceUrl = inject(ApiConfigService).buildApiUrl('auth/v1', 'password-reset/init');
 
   passwordReset(email: string): Observable<void> {
     return this.http.post<void>(this.resourceUrl, { email });

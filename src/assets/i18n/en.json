@@ -354,6 +354,8 @@
           "navigation.week": "This Week",
           "navigation.month": "This Month",
           "navigation.trending": "Trending",
+          "empty.title": "No posts yet",
+          "empty.subtitle": "Be the first to share something with the channel.",
           "alerts": {
             "error": "Loading error."
           }
@@ -405,6 +407,8 @@
         "update": {
           "pageTitle": "Ngelmak — Post Update",
           "title": "Create Post",
+          "composer.placeholder": "Share a tip, photo or thought...",
+          "composer.write": "Write",
           "replyContext": {
             "replyingTo": "Replying to"
           },

@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class ActivateService {
   private readonly http = inject(HttpClient);
-  private readonly resourceUrl = inject(ApiConfigService).buildApiUrl('auth', 'activate');
+  private readonly resourceUrl = inject(ApiConfigService).buildApiUrl('auth/v1', 'activate');
 
   get(key: string): Observable<{}> {
     return this.http.get(this.resourceUrl, {

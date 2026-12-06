@@ -7,7 +7,7 @@ import { SignupModel } from './sign-up.model';
 @Injectable({ providedIn: 'root' })
 export class SignUpService {
   private http = inject(HttpClient);
-  private resourceUrl = inject(ApiConfigService).buildApiUrl('auth', 'register');
+  private resourceUrl = inject(ApiConfigService).buildApiUrl('auth/v1', 'register');
 
   save(signup: SignupModel): Observable<void> {
     return this.http.post<void>(this.resourceUrl, signup);

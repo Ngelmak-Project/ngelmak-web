@@ -12,7 +12,7 @@ export type EntityArrayResponseType = HttpResponse<ITicket[]>;
 @Injectable({ providedIn: 'root' })
 export class TicketService {
   protected http = inject(HttpClient);
-  protected resourceUrl = inject(ApiConfigService).buildApiUrl('core', 'tickets');
+  protected resourceUrl = inject(ApiConfigService).buildApiUrl('core/v1', 'tickets');
 
   /**
    * Method to create a new ticket.

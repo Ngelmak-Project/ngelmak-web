@@ -44,10 +44,12 @@ export default class NavbarComponent {
   languages = LANGUAGES;
 
   isDarkMode = signal(true); // Manage the dark mode state
-  showSearchPannel = signal(false);
-  showUserSettings = signal(false);
-  showNotifications = signal(false);
-  showLanguageSettings = signal(false);
+  menu = signal({
+    SearchPannel: false,
+    UserSettings: false,
+    Notifications: false,
+    LanguageSettings: false,
+  });
   isSidebarOpened = computed(() => this.sidebarBehavior.state());
 
   constructor() {
@@ -72,9 +74,17 @@ export default class NavbarComponent {
       if (q) {
         this.query.set(q);
         this.state.startSearch();
+        this.menu.update((m) => ({ ...m, SearchPannel: false }));
       }
     });
     this.initializeTheme();
+  }
+
+  toggle(
+    key: 'SearchPannel' | 'UserSettings' | 'Notifications' | 'LanguageSettings',
+    value?: boolean
+  ): void {
+    this.menu.update((m) => ({ ...m, [key]: value || !m[key] }));
   }
 
   async initializeTheme() {
@@ -137,7 +147,7 @@ export default class NavbarComponent {
     this.translateService
       .setLanguage(lang)
       .catch((error) => console.error('Failed to set language:', error));
-    this.showLanguageSettings.set(false);
+    this.toggle('LanguageSettings', false);
   }
 
   collapseNavbar(): void {
@@ -145,7 +155,7 @@ export default class NavbarComponent {
   }
 
   logout(): void {
-    this.showUserSettings.set(false);
+    this.toggle('UserSettings', false);
     this.collapseNavbar();
     this.signInService.signOut();
     this.router.navigate(['']);
@@ -158,9 +168,9 @@ export default class NavbarComponent {
   // Search query (visible in URL)
   query = signal('');
   /**
-   * Computed boolean: search is allowed only if query length >= 5
+   * Computed boolean: search is allowed only if query length >= 3
    */
-  validForSearch = computed(() => this.query().length >= 5);
+  validForSearch = computed(() => this.query().length >= 3);
   isSearching = this.state.isSearching;
 
   /**
@@ -178,7 +188,7 @@ export default class NavbarComponent {
   }
 
   clearSearch() {
-    this.showSearchPannel.set(false);
+    this.toggle('SearchPannel', false);
     this.router.navigate(['/']);
   }
 }

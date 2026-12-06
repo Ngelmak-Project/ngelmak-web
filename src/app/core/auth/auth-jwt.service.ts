@@ -11,7 +11,7 @@ import { LoginResponseDTO } from './auth.model';
 export class AuthServerProvider {
   private http = inject(HttpClient);
   private storage = inject(StateStorageService);
-  private resourceUrl = inject(ApiConfigService).buildApiUrl('auth');
+  private resourceUrl = inject(ApiConfigService).buildApiUrl('auth/v1');
 
   /**
    * Authenticates the user with the backend.

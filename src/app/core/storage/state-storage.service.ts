@@ -35,6 +35,14 @@ export class StateStorageService {
       : new WebStorageDriver();
   }
 
+  async setItem(key: string, value: any): Promise<void> {
+    return this.driver.set(key, value);
+  }
+
+  async getItem(key: string): Promise<any | null> {
+    return this.driver.get(key);
+  }
+
   // ============= URL =============
   async storeUrl(url: string): Promise<void> {
     return this.driver.set(this.StorageKeys.PREVIOUS_URL, url);

@@ -13,7 +13,7 @@ export type EntityArrayResponseType = HttpResponse<IPostDTO[]>;
 @Injectable({ providedIn: 'root' })
 export class PostService {
   protected http = inject(HttpClient);
-  protected resourceUrl = inject(ApiConfigService).buildApiUrl('core', 'posts');
+  protected resourceUrl = inject(ApiConfigService).buildApiUrl('core/v1', 'posts');
 
   /**
    * Creates a new post with the given data, including handling file attachments for medias and covers.

@@ -10,7 +10,7 @@ import { IFile } from '../models/nk-file.model';
 @Injectable({ providedIn: 'root' })
 export class CommentService {
   protected http = inject(HttpClient);
-  protected resourceUrl = inject(ApiConfigService).buildApiUrl('core', 'comments');
+  protected resourceUrl = inject(ApiConfigService).buildApiUrl('core/v1', 'comments');
 
   create(comment: IComment, media): Observable<HttpResponse<ICommentDTO>> {
     const data: FormData = new FormData();
