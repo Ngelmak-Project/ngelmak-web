@@ -1,0 +1,268 @@
+<section class="bg-gray-50 dark:bg-gray-900">
+  <div class="flex flex-col items-center justify-center px-6 py-8 mx-auto min-h-screen lg:py-0">
+    <!-- Header / Branding -->
+    <div class="flex flex-col items-center mb-2">
+      <a routerLink="/" class="flex items-center gap-3">
+        <img
+          src="assets/images/ngelmak-logo-light.svg"
+          class="w-10 h-10 dark:opacity-90"
+          alt="Ngelmak logo"
+        />
+        <span class="text-2xl font-semibold text-gray-900 dark:text-white tracking-tight">
+          Ngelmak
+        </span>
+      </a>
+
+      <p
+        translate="ngelmakTranslation.auth.signIn.brandTagline"
+        class="text-sm text-gray-500 dark:text-gray-400 mt-1"
+      >
+        Connexion à votre compte Ngelmak.
+      </p>
+    </div>
+
+    <div
+      class="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700"
+    >
+      <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
+        <h1
+          translate="ngelmakTranslation.auth.signIn.title"
+          class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white"
+        >
+          Se connecter à son compte
+        </h1>
+
+        <form class="space-y-4 md:space-y-6">
+          <div class="relative">
+            <input
+              type="text"
+              id="login"
+              [field]="loginForm.login"
+              class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+              placeholder=" "
+            />
+            <label
+              translate="ngelmakTranslation.auth.signIn.username"
+              for="login"
+              class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto"
+              >Nom d'utilisateur</label
+            >
+            @if (loginForm.login().dirty()) {
+              @for (error of loginForm.login().errors(); track error) {
+                <p class="text-sm text-red-600 dark:text-red-500">
+                  <span class="font-medium">{{ error.message | translate }}</span>
+                </p>
+              }
+            }
+          </div>
+
+          <div class="relative">
+            <input
+              [type]="hide() ? 'password' : 'text'"
+              id="password"
+              [field]="loginForm.password"
+              class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+              placeholder=" "
+            />
+            <label
+              translate="ngelmakTranslation.auth.signIn.password"
+              for="password"
+              class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto"
+              >Mot de passe</label
+            >
+
+            <!-- Eye icon -->
+            <button
+              (click)="hide.set(!hide())"
+              type="button"
+              class="absolute inset-y-0 right-2 flex items-center text-gray-500 dark:text-gray-400"
+            >
+              @if (hide()) {
+                <svg
+                  class="w-6 h-6"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-width="2"
+                    d="M21 12c0 1.2-4.03 6-9 6s-9-4.8-9-6c0-1.2 4.03-6 9-6s9 4.8 9 6Z"
+                  />
+                  <path
+                    stroke="currentColor"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                  />
+                </svg>
+              } @else {
+                <svg
+                  class="w-6 h-6"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3.933 13.909A4.357 4.357 0 0 1 3 12c0-1 4-6 9-6m7.6 3.8A5.068 5.068 0 0 1 21 12c0 1-3 6-9 6-.314 0-.62-.014-.918-.04M5 19 19 5m-4 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                  />
+                </svg>
+              }
+            </button>
+            @if (loginForm.password().dirty()) {
+              @for (error of loginForm.password().errors(); track error) {
+                <p class="text-sm text-red-600 dark:text-red-500">
+                  <span class="font-medium">{{ error.message | translate }}</span>
+                </p>
+              }
+            }
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div class="flex items-start">
+              <div class="flex items-center h-5">
+                <input
+                  id="remember"
+                  aria-describedby="remember"
+                  type="checkbox"
+                  [field]="loginForm.rememberMe"
+                  class="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-primary-600 dark:ring-offset-gray-800"
+                />
+              </div>
+              <div class="ml-3 text-sm">
+                <label
+                  translate="ngelmakTranslation.auth.signIn.rememberMe"
+                  for="remember"
+                  class="text-gray-500 dark:text-gray-300"
+                  >Se souvenir de moi</label
+                >
+              </div>
+            </div>
+            <a
+              translate="ngelmakTranslation.auth.signIn.forgotPassword"
+              routerLink="/password-reset"
+              class="text-sm font-medium text-primary-600 hover:underline underline-offset-4 dark:text-white"
+              >Mot de passe oublié?</a
+            >
+          </div>
+
+          <button
+            (click)="signIn()"
+            [disabled]="loginForm().invalid()"
+            type="button"
+            class="flex gap-2 items-center justify-center hover:text-white text-center dark:hover:text-white text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700 focus:outline-2 focus:outline-dashed focus:outline-gray-500 focus:outline-offset-4 w-full disabled:cursor-not-allowed"
+          >
+            @if (isLoging()) {
+              <svg
+                class="inline w-5 h-5 text-gray-200 animate-spin dark:text-gray-600 fill-gray-600 dark:fill-gray-300"
+                viewBox="0 0 100 101"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
+                  fill="currentColor"
+                />
+                <path
+                  d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z"
+                  fill="currentFill"
+                />
+              </svg>
+            }
+            <span translate="ngelmakTranslation.auth.signIn.submit">Se connecter</span>
+          </button>
+
+          @if (errorUserNotActivated()) {
+            <div
+              class="mb-4 rounded-lg border-l-4 border-amber-500 bg-amber-50 p-3 dark:bg-gray-800 dark:border-amber-600"
+            >
+              <div class="flex gap-3">
+                <svg
+                  class="h-5 w-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+
+                <div class="flex-1 min-w-0">
+                  <h3
+                    translate="ngelmakTranslation.auth.signIn.alerts.userNotActivated"
+                    class="text-sm font-semibold text-amber-900 dark:text-amber-200"
+                  >
+                    Compte en attente d'activation
+                  </h3>
+                  <p
+                    translate="ngelmakTranslation.auth.signIn.alerts.userNotActivated.description"
+                    class="mt-1 text-sm text-amber-800 dark:text-amber-100"
+                  >
+                    Vérifiez votre e-mail (y compris le dossier Spam) et cliquez sur le lien
+                    d'activation.
+                  </p>
+                  <div class="mt-2 flex flex-wrap gap-2">
+                    <a
+                      routerLink="/resend-activation"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded bg-amber-600 text-white hover:bg-amber-700 dark:hover:bg-amber-500 transition-colors"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                        />
+                      </svg>
+                      <span
+                        translate="ngelmakTranslation.auth.signIn.alerts.userNotActivated.resendEmail"
+                      >
+                        Renvoyer l'e-mail
+                      </span>
+                    </a>
+
+                    <a
+                      routerLink="/contact"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded border border-amber-600 text-amber-700 dark:text-amber-200 dark:border-amber-500 hover:bg-amber-50 dark:hover:bg-gray-700 transition-colors"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5-4a2 2 0 11-4 0 2 2 0 014 0z"
+                        />
+                      </svg>
+                      <span
+                        translate="ngelmakTranslation.auth.signIn.alerts.userNotActivated.support"
+                        >Support</span
+                      >
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+
+          <p class="text-sm font-light text-gray-500 dark:text-gray-400">
+            <span translate="ngelmakTranslation.auth.signIn.noAccount"
+              >Vous n'avez pas encore de compte ?</span
+            >
+            <a
+              translate="ngelmakTranslation.auth.signIn.createAccount"
+              routerLink="/sign-up"
+              class="font-semibold text-blue-600 hover:underline underline-offset-4 dark:text-blue-400"
+              >Créer un compte</a
+            >
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<app-preferences-panel />

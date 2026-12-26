@@ -1,0 +1,1123 @@
+{
+  "ngelmakTranslation": {
+    "layouts": {
+      "sidebar": {
+        "home": "Accueil",
+        "pageTitle.feed": "Feed | Ngelmak",
+        "pageTitle.week": "Week | Ngelmak",
+        "pageTitle.month": "Month | Ngelmak",
+        "pageTitle.trending": "Trending | Ngelmak",
+        "pageTitle.search": "Search | Ngelmak",
+        "project.title": "The Ngelmak Project",
+        "project.visionAndGoals": "Vision & Goals",
+        "project.foundationsAndPrinciples": "Foundations & Principles",
+        "project.governanceAndRights": "Governance & Rights",
+        "project.informationSharing": "Information Sharing",
+        "project.mobilitySoon": "Mobility (coming soon)",
+        "project.roadmap": "Roadmap",
+        "community": "Community",
+        "reports": "Reports",
+        "moderation": "Moderation",
+        "policies": "Policies",
+        "about": "About",
+        "contact": "Contact",
+        "donations": "Donate",
+        "language.fr": "French",
+        "language.en": "English"
+      },
+      "navbar": {
+        "account.label": "Account",
+        "account.desc": "Sign in or create an account",
+        "account.login": "Sign in",
+        "account.register": "Create an account",
+        "account.logout": "Sign out",
+        "myChannel": "My channel",
+        "createChannel": "Create my channel",
+        "security": "Security",
+        "updateInfo": "Update my information",
+        "language.label": "Language",
+        "language.desc": "Select your preference",
+        "admin.label": "Admin",
+        "admin.desc": "Administrator Area",
+        "admin.users": "Users",
+        "admin.inbox": "Inbox",
+        "admin.system": "System",
+        "search.panel.title": "Search on Ngelmak",
+        "search.panel.placeholder": "Search...",
+        "search.panel.actions.clear": "Clear",
+        "search.panel.actions.search": "Search",
+        "search.panel.actions.cancel": "Cancel Search",
+        "search.panel.actions.close": "Close",
+        "search.panel.status.searching": "Searching..."
+      },
+      "notFound": {
+        "hero": {
+          "pageTitle": "Ngelmak — 404",
+          "title": "Page not found",
+          "description": "Oops… This page does not exist or is no longer available. You can return to the homepage or continue browsing.",
+          "backHome": "Back to homepage"
+        },
+        "why": {
+          "title": "Why this page does not exist",
+          "p1": "Ngelmak is constantly evolving. Some pages may be moved, renamed, or removed during development. The link you followed may no longer be valid.",
+          "p2": "Our goal is to offer you a smooth, sovereign, and accessible experience. If you believe this is an error or wish to contribute to improving the platform, you can let us know."
+        },
+        "continue": {
+          "title": "Continue browsing",
+          "description": "You can return to the homepage, explore the main sections, or discover features currently being developed by the community."
+        }
+      }
+    },
+    "home": {
+      "pageTitle": "Ngelmak — Home",
+      "user": {
+        "title": "Join the discussion",
+        "description": "Creating an account only takes a few moments...",
+        "signIn": "Sign in",
+        "signUp": "Create an account"
+      },
+      "help": {
+        "title": "Need help?",
+        "description": "A question, an issue, or a suggestion. Our team is here to assist you.",
+        "contactSupport": "Contact support",
+        "cancel": "Cancel"
+      }
+    },
+    "auth": {
+      "activate": {
+        "pageTitle": "Ngelmak — Account Activation",
+        "brandTitle": "Ngelmak",
+        "brandSubtitle": "We are verifying your activation link.",
+        "title": "Account activation",
+        "loading": "A few seconds...",
+        "success.message": "<strong>Your account is activated.</strong><br />You can now access your space.",
+        "success.action": "Sign in",
+        "error.message": "<strong>Activation could not be completed.</strong><br />The link is invalid, has expired, or has already been used.",
+        "error.action": "Request a new activation key",
+        "backToSignIn": "Back to login",
+        "privacy": "For your security, we never confirm whether an email address is registered."
+      },
+      "signIn": {
+        "pageTitle": "Ngelmak — Sign In",
+        "brandTagline": "Sign in to your Ngelmak account.",
+        "title": "Sign in to your account",
+        "username": "Username",
+        "username.required": "Username is required.",
+        "password": "Password",
+        "password.required": "Password is required.",
+        "rememberMe": "Remember me",
+        "forgotPassword": "Forgot password?",
+        "submit": "Sign in",
+        "noAccount": "Don't have an account yet?",
+        "createAccount": "Create an account",
+        "alerts.success": "Successfully signed in.",
+        "alerts.invalidCredentials": "Incorrect username or password.",
+        "alerts.userNotActivated": "Account Pending Activation",
+        "alerts.userNotActivated.description": "Check your email (including Spam folder) and click the activation link.",
+        "alerts.userNotActivated.resendEmail": "Resend Email",
+        "alerts.userNotActivated.support": "Support",
+        "alerts.error": "<strong>Authentication error!</strong>\nPlease check your login credentials."
+      },
+      "signUp": {
+        "pageTitle": "Ngelmak — Create an Account",
+        "brandTitle": "Ngelmak",
+        "brandSubtitle": "Create your account to access your personal space.",
+        "title": "Create an account",
+        "login.label": "Username",
+        "login.placeholder": "Choose a username",
+        "login.loginAlreadyUsed": "Username already taken.",
+        "login.required": "Username is required.",
+        "login.noSpaces": "The username cannot contain spaces.",
+        "login.minLength": "The username must be at least 4 characters long.",
+        "login.maxLength": "The username cannot exceed 50 characters.",
+        "login.pattern": "The username can only contain letters, numbers, and hyphens.",
+        "email.label": "Email",
+        "email.placeholder": "Enter your email address",
+        "email.emailAlreadyUsed": "Email already used.",
+        "email.required": "Email address is required.",
+        "email.invalid": "The email address is not valid.",
+        "email.minLength": "The email address must be at least 4 characters long.",
+        "email.maxLength": "The email address cannot exceed 254 characters.",
+        "password.label": "New password",
+        "password.placeholder": "Enter your new password",
+        "password.required": "Password is required.",
+        "password.minLength": "The password must be at least 8 characters long.",
+        "password.maxLength": "The password cannot exceed 20 characters.",
+        "confirmPassword.label": "Confirm password",
+        "confirmPassword.placeholder": "Confirm your password",
+        "confirmPassword.required": "Password confirmation is required.",
+        "confirmPassword.minLength": "The password must be at least 8 characters long.",
+        "confirmPassword.maxLength": "The password cannot exceed 20 characters.",
+        "confirmPassword.passwordsDoNotMatch": "The two passwords do not match.",
+        "passwordStrength.title": "Must contain at least {{ minLength }} characters",
+        "passwordStrength.preferable": "Preferably include:",
+        "passwordStrength.upperLower": "Uppercase and lowercase letters",
+        "passwordStrength.symbol": "A symbol (#$&)",
+        "passwordStrength.longPassword": "A longer password (min. 12 characters)",
+        "submit": "Create my account",
+        "navigation.alreadyHaveAccount": "Already have an account?",
+        "navigation.backToSignIn": "Back to sign in",
+        "navigation.contactSupport": "Need help? Contact support",
+        "privacy": "Your email address will only be used for creating your account and securing your access.",
+        "alerts.success": "Your account has been successfully created. An activation email has been sent to you.",
+        "alerts.loginExists": "This username is already taken.",
+        "alerts.emailExists": "This email address is already used.",
+        "alerts.error": "An error occurred while creating your account.\nPlease try again."
+      },
+      "forgotPassword": {
+        "pageTitle": "Ngelmak — Password Reset",
+        "brandTitle": "Ngelmak",
+        "brandSubtitle": "Reset your password.",
+        "title": "Forgot your password?",
+        "subtitle": "No worries. Enter your email address and we'll send you a link to reset your password.",
+        "email.label": "Email address",
+        "email.placeholder": "Enter your email address",
+        "email.required": "Email address is required.",
+        "email.minLength": "The email address must be at least 5 characters long.",
+        "email.maxLength": "The email address cannot exceed 254 characters.",
+        "email.email": "The email address is not valid.",
+        "submit": "Send link",
+        "backToSignIn": "Back to sign in",
+        "alreadyHaveAccount": "Already have an account?",
+        "contactSupport": "Need help? Contact support",
+        "securityNotice": "For your security, we never confirm whether an email address is registered.",
+        "alerts.success": "If this address is associated with an account, a reset email will be sent.",
+        "alerts.error": "An internal error occurred. Please try again later."
+      },
+      "resendActivation": {
+        "pageTitle": "Resend Activation Link",
+        "brandTitle": "Ngelmak",
+        "brandSubtitle": "Receive a new activation link.",
+        "title": "Resend Activation Link",
+        "description": "Enter your email address and we will send you a new link to activate your account.",
+        "alreadyActivated.message": "<strong>Your account is already activated.</strong><br />You can sign in immediately.",
+        "alreadyActivated.action": "Sign in",
+        "success.message": "<strong>A new activation link has been sent.</strong><br />Check your inbox.",
+        "error.message": "<strong>Unable to send the link.</strong><br />The provided address is invalid or does not match any account.",
+        "email.label": "Email address",
+        "email.placeholder": "Enter your email address",
+        "email.required": "Email address is required.",
+        "email.minLength": "The email address must be at least 5 characters long.",
+        "email.maxLength": "The email address cannot exceed 254 characters.",
+        "email.email": "The email address is not valid.",
+        "submit": "Send link",
+        "navigation.backToSignIn": "Back to sign in",
+        "navigation.alreadyHaveAccount": "Already have an account?",
+        "navigation.backToSignInLink": "Back to sign in",
+        "navigation.contactSupport": "Need help? Contact support",
+        "privacy": "For your security, we never confirm whether an email address is registered."
+      },
+      "PasswordReset": {
+        "pageTitle": "Password Change",
+        "brandTitle": "Ngelmak",
+        "brandSubtitle": "Set your new password.",
+        "title": "Password Change",
+        "key.info": "We have sent a validation key to your email address. Please copy and paste it into the field below.",
+        "key.label": "Validation key",
+        "key.placeholder": "Enter the validation key",
+        "key.required": "The validation key is required.",
+        "key.minLength": "The key must contain at least 4 characters.",
+        "key.maxLength": "The key cannot exceed 20 characters.",
+        "password.newPasswordLabel": "New password",
+        "password.confirmPasswordLabel": "Confirm password",
+        "password.passwordsDoNotMatch": "The two passwords do not match.",
+        "password.required": "Password is required.",
+        "password.minLength": "The password must be at least 8 characters long.",
+        "password.maxLength": "The password cannot exceed 20 characters.",
+        "submit": "Update password",
+        "navigation.requestNewLink": "Request a new reset link",
+        "navigation.backToSignIn": "Back to sign in",
+        "navigation.contactSupport": "Need help? Contact support",
+        "privacy": "For your security, we never confirm whether an email address is registered.",
+        "alerts.success": "Your password has been updated.",
+        "alerts.error": "An error occurred.\nPlease try again.",
+        "alerts.invalidKey": "The validation key is invalid or has expired.\nPlease request a new reset link."
+      }
+    },
+    "entities": {
+      "channel": {
+        "update": {
+          "pageTitle": "Ngelmak — New Channel",
+          "brandTitle": "Ngelmak",
+          "title": "Create a New Channel",
+          "subtitle": "Give your channel a name and a description. This information will help users understand its purpose.",
+          "name": {
+            "label": "Channel name",
+            "placeholder": "Enter your channel name",
+            "required": "Channel name is required.",
+            "minLength": "The minimum number of characters is 3.",
+            "maxLength": "The maximum number of characters is 100.",
+            "pattern": "The channel name can only contain letters, numbers, hyphens, and spaces."
+          },
+          "description": {
+            "label": "Description",
+            "placeholder": "Enter your channel description",
+            "maxLength": "The maximum number of characters is 1000."
+          },
+          "cancel": "Cancel",
+          "save": "Save",
+          "alerts": {
+            "success": "Channel successfully created.",
+            "channelAlreadyExists": "You already have a channel. Please refresh the page or log in again.",
+            "error": "An error occurred while creating the channel.\nPlease try again."
+          }
+        },
+        "details": {
+          "pageTitle": "Ngelmak — Channel Details",
+          "fallbackDescription": "No description...",
+          "createdAt": "Account created on",
+          "stats": {
+            "followers": "Followers",
+            "following": "Following",
+            "posts": "Posts"
+          },
+          "follow": "Follow",
+          "unfollow": "Unfollow",
+          "alerts": {
+            "avataruploadError": "An error occurred while uploading the avatar.\nPlease try again."
+          }
+        },
+        "overview": {
+          "avatarFallback": "Avatar",
+          "fallbackDescription": "No description...",
+          "stats": {
+            "followers": "{{ value }} Followers",
+            "following": "{{ value }} Following"
+          },
+          "viewProfile": "View profile",
+          "name": {
+            "label": "Channel name",
+            "placeholder": "Enter your channel name",
+            "required": "Channel name is required.",
+            "minLength": "The minimum number of characters is 3.",
+            "maxLength": "The maximum number of characters is 100.",
+            "pattern": "The channel name can only contain letters, numbers, hyphens, and spaces."
+          },
+          "save": "Save",
+          "alerts": {
+            "success": "Channel successfully created.",
+            "error": "An error occurred while creating the channel.\nPlease try again."
+          }
+        }
+      },
+      "post": {
+        "feed": {
+          "search.label": "Search",
+          "search.placeholder": "Search posts...",
+          "search.clear": "Clear",
+          "search.submit": "Search",
+          "navigation.feed": "Feed",
+          "navigation.week": "This Week",
+          "navigation.month": "This Month",
+          "navigation.thisweek": "This Week",
+          "navigation.thismonth": "This Month",
+          "navigation.trending": "Trending",
+          "navigation.filters": "Filters",
+          "filter.toggle": "Filters",
+          "filter.sources.label": "Sources",
+          "filter.sources.ownChannel": "My channel",
+          "filter.sources.subscribed": "Subscribed",
+          "filter.sources.notify": "Notify",
+          "filter.date.from": "From",
+          "filter.date.to": "To",
+          "filter.date.anydate": "Any date",
+          "filter.sorts.label": "Sort by",
+          "filter.sorts.newest": "Newest",
+          "filter.sorts.popular": "Most popular",
+          "filter.actions.apply": "Apply",
+          "filter.actions.reset": "Reset",
+          "empty.title": "No posts yet",
+          "empty.subtitle": "Be the first to share something with the channel.",
+          "alerts.error": "Loading error."
+        },
+        "card": {
+          "follow": "Follow",
+          "following": "Following",
+          "menu": {
+            "reply": "Reply",
+            "update": "Edit",
+            "delete": "Delete",
+            "report": {
+              "label": "Report",
+              "privacy": "Your identity will remain confidential."
+            },
+            "admin": {
+              "blockUser": "Block user",
+              "delete": "Delete",
+              "hide": "Hide"
+            }
+          },
+          "deleteConfirm.title": "Delete confirmation",
+          "deleteConfirm.message": "Are you sure you want to delete this post?",
+          "alerts": {
+            "error": "An error occurred while deleting."
+          }
+        },
+        "channelFeed": {
+          "title": "Channel posts",
+          "noPosts": "No posts yet. Check back later or explore other channels to discover interesting content."
+        },
+        "details": {
+          "pageTitle": "Ngelmak — Post Details",
+          "header": {
+            "avatarFallback": "Avatar",
+            "timePrefix": ""
+          },
+          "menu": {
+            "update": "Edit",
+            "delete": "Delete",
+            "report": "Report",
+            "admin": {
+              "blockUser": "Block user",
+              "delete": "Delete",
+              "hide": "Hide"
+            }
+          }
+        },
+        "update": {
+          "pageTitle": "Ngelmak — Post Update",
+          "title": "Create Post",
+          "composer.placeholder": "Share your thought...",
+          "composer.write": "Write",
+          "replyContext": {
+            "replyingTo": "Replying to"
+          },
+          "content": {
+            "placeholder": "Teach us something!",
+            "onUpdatePlaceholder": "Edit your post...",
+            "onReplyPlaceholder": "Write your reply...",
+            "characterCount": "{{count}} character(s)",
+            "required": "Post content is required.",
+            "maxLength": "Post content cannot exceed 10000 characters."
+          },
+          "files": {
+            "imageAlt": "Uploaded image",
+            "remove": "Remove file"
+          },
+          "actions": {
+            "publish": "Publish",
+            "update": "Edit",
+            "cancel": "Cancel",
+            "loginToPost": "Log in to share your ideas and interact with the community.",
+            "signIn": "Sign in"
+          },
+          "unauthenticated": {
+            "title": "Ready to share your voice?",
+            "description": "Sign in to publish posts and connect with the community.",
+            "signIn": "Sign In"
+          },
+          "noChannel": {
+            "message": "No channel created yet. Create a new channel to get started.",
+            "create": "Create Channel"
+          },
+          "alerts": {
+            "created": "Post published.",
+            "updated": "Post updated.",
+            "deleted": "Post deleted.",
+            "error": "An error occurred while saving your post.\nPlease try again."
+          }
+        }
+      },
+      "comment": {
+        "list": {
+          "signInToComment": "Sign in to comment.",
+          "noComments": "No comments yet.",
+          "loadMore": "Load more comments",
+          "item": {
+            "reply": "Reply",
+            "replies": "{{count}} reply(ies)",
+            "menu": {
+              "reply": "Reply",
+              "update": "Edit",
+              "delete": "Delete",
+              "admin": {
+                "blockUser": "Block user",
+                "delete": "Delete",
+                "hide": "Hide"
+              },
+              "report": {
+                "label": "Report",
+                "privacy": "Your identity will remain confidential."
+              }
+            },
+            "deleteConfirm.title": "Delete confirmation",
+            "deleteConfirm.message": "Are you sure you want to delete this comment?"
+          },
+          "alerts": {
+            "deleteSuccess": "Comment deleted.",
+            "deleteError": "An error occurred while deleting the comment."
+          }
+        },
+        "update": {
+          "content.label": "Type your comment!",
+          "content.placeholder": "Type your comment!",
+          "content.required": "Comment content is required.",
+          "content.maxLength": "Comment content cannot exceed 5000 characters.",
+          "removeImage": "Remove image",
+          "saveUpdate": "Update",
+          "savePublish": "Publish",
+          "composer.placeholder": "Reply...",
+          "composer.write": "Comment",
+          "cancel": "Cancel",
+          "alerts.created": "Comment published.",
+          "alerts.updated": "Comment updated.",
+          "alerts.deleted": "Comment deleted.",
+          "alerts.error": "An error occurred while saving your comment.\nPlease try again.",
+          "alerts.videoNotSupported": "Video media is not supported yet."
+        }
+      },
+      "review": {
+        "dialog": {
+          "replyTitle": "Reply to the discussion thread",
+          "replySubtitle": "Ticket #{{id}} — User report",
+          "reviewTitle": "Review of ticket #{{id}}",
+          "reviewSubtitle": "User report",
+          "content.label": "Explain",
+          "content.placeholder": " ",
+          "content.required": "Review content is required.",
+          "content.maxLength": "The maximum number of characters is 1000.",
+          "cancel": "Cancel",
+          "send": "Send",
+          "alerts.created": "Your message has been sent.",
+          "alerts.updated": "Your message has been updated.",
+          "alerts.error": "An error occurred while sending your message.\nPlease try again.",
+          "alerts.videoNotSupported": "Video media is not supported yet."
+        },
+        "list": {
+          "addReview": "Add a comment",
+          "item.replyTo": "In reply to",
+          "item.reply": "Reply",
+          "item.update": "Edit",
+          "item.delete": "Delete",
+          "item.deleteConfirm.title": "Delete a message",
+          "item.deleteConfirm.message": "Do you want to delete your message?",
+          "alerts.deleteSuccess": "Message deleted.",
+          "alerts.deleteError": "An error occurred while deleting your message.\nPlease try again."
+        },
+        "update": {
+          "title": "Your response",
+          "description": "You may explain the context, contest the report, or provide additional information. Your response will be visible to the moderation team.",
+          "content.label": "Explain",
+          "content.placeholder": " ",
+          "content.required": "Review content is required.",
+          "content.maxLength": "The maximum number of characters is 1000.",
+          "send": "Send your message",
+          "alerts.created": "Your message has been sent.",
+          "alerts.updated": "Your message has been updated.",
+          "alerts.error": "An error occurred while sending your message.\nPlease try again.",
+          "alerts.videoNotSupported": "Video media is not supported yet."
+        }
+      },
+      "ticket": {
+        "details": {
+          "pageTitle": "Ngelmak — Report Details",
+          "title": "Report #{{id}}",
+          "subtitle": "This report concerns one of your pieces of content.",
+          "statusResolved": "Resolved",
+          "statusPending": "Under review",
+          "close": "Close",
+          "infoBanner": "This report was submitted by another user or a moderator. You can review the details below and, if necessary, provide additional information to explain or defend your position.",
+          "receivedAtTitle": "Report received on",
+          "statusTitle": "Status",
+          "statusResolvedText": "This report has been processed.",
+          "statusPendingText": "This report is currently under review.",
+          "handledTitle": "Handling",
+          "handledYes": "Handled by the moderation team.",
+          "handledNo": "Awaiting moderation handling.",
+          "targetContentTitle": "Reported content",
+          "contentNotAvailable": "The reported content is no longer available.",
+          "type": "Type:",
+          "typeChannel": "Channel",
+          "typePost": "Post",
+          "typeComment": "Comment",
+          "viewPost": "View post #{{id}}",
+          "viewComment": "View comment #{{id}}",
+          "reasonTitle": "Reason for the report",
+          "evidenceTitle": "Report attachment",
+          "openEvidence": "Open attachment"
+        },
+        "dialog": {
+          "content.label": "Briefly describe the issue or situation.",
+          "content.placeholder": " ",
+          "content.required": "Report content is required.",
+          "content.maxLength": "Report content cannot exceed 1000 characters.",
+          "attachEvidence": "Attach evidence (optional)",
+          "removeEvidence": "Remove evidence",
+          "cancel": "Cancel",
+          "send": "Send",
+          "alerts.created": "Your report has been submitted to the moderation team.",
+          "alerts.error": "An error occurred while sending your report.\nPlease try again.",
+          "alerts.videoNotSupported": "Video media is not supported yet."
+        },
+        "open": {
+          "title": "Ticket #{{id}}",
+          "subtitle": "User report",
+          "statusResolved": "Resolved",
+          "statusUnresolved": "Unresolved",
+          "issuedByTitle": "Issued by",
+          "issuedAtTitle": "Issued on",
+          "assignedToTitle": "Assigned to",
+          "handledByTitle": "Handled by",
+          "targetTitle": "Target",
+          "channelLabel": "Channel:",
+          "postLabel": "Post:",
+          "commentLabel": "Comment:",
+          "descriptionTitle": "Description",
+          "evidenceTitle": "Evidence",
+          "openEvidence": "View attachment",
+          "close": "Close",
+          "markResolved": "Mark as resolved"
+        },
+        "userActivityReport": {
+          "pageTitle": "Ngelmak — Ticket List",
+          "title": "Ticket List",
+          "filter.last30Days": "Last 30 days",
+          "filter.lastDay": "Last day",
+          "filter.last7Days": "Last 7 days",
+          "filter.lastMonth": "Last month",
+          "filter.lastYear": "Last year",
+          "table.target": "Target",
+          "table.description": "Description",
+          "table.issuedAt": "Issued on",
+          "table.status": "Status",
+          "table.actions": "Actions",
+          "target.title": "Target:",
+          "target.none": "None",
+          "target.channel": "channel {{name}}",
+          "target.post": "post {{id}}",
+          "target.comment": "comment {{id}}",
+          "statusClosed": "Closed",
+          "statusOpen": "Open",
+          "viewDetails": "View details",
+          "pagination.previous": "Previous",
+          "pagination.next": "Next",
+          "pagination.pageSize": "Page size",
+          "pagination.page": "Page",
+          "pagination.perPage": "{{size}} / page"
+        }
+      },
+      "reaction": {
+        "dialog": {
+          "alerts.error": "An error occurred."
+        }
+      },
+      "file": {
+        "imageViewer": {
+          "message": "You have selected {{count}} item(s)."
+        },
+        "filePicker": {
+          "alerts.videoNotSupported": "Videos cannot be added at the moment.",
+          "alerts.totalSizeExceeded": "The total size exceeds the allowed limit.",
+          "alerts.invalidType": "This file type is not allowed.",
+          "alerts.fileTooLarge": "This file exceeds the maximum allowed size.",
+          "alerts.genericError": "An error occurred while selecting the file.",
+          "alerts.emptyFile": "This file is empty and cannot be added."
+        }
+      }
+    },
+    "userManagement": {
+      "channel": {
+        "pageTitle": "Ngelmak — Channel Management",
+        "banner.edit": "Edit banner",
+        "banner.remove": "Remove banner",
+        "banner.validate": "Validate",
+        "banner.cancel": "Cancel",
+        "avatar.fallback": "Avatar",
+        "avatar.upload": "Upload avatar",
+        "avatar.validate": "Validate",
+        "avatar.cancel": "Cancel",
+        "avatar.loading": "Uploading...",
+        "emptyDescription": "No description available at the moment...",
+        "updateButton": "Edit channel",
+        "tabs.posts": "Posts",
+        "tabs.comments": "Comments",
+        "tabs.subscriptions": "Subscriptions",
+        "tabs.reports": "Reports",
+        "channelRelated.channelPost": "My posts",
+        "channelRelated.channelComment": "My comments",
+        "channelRelated.subscriptions": "My subscriptions",
+        "channelRelated.reports": "Reports about me",
+        "connections.title": "My Connections",
+        "connections.following": "Following",
+        "connections.followers": "Followers",
+        "connections.follow": "Follow",
+        "connections.posts": "Post(s)",
+        "connections.emptyFollowing": "You're not following anyone yet",
+        "connections.emptyFollowers": "No followers yet",
+        "alerts.channelUpdateError": "An error occurred during the update."
+      },
+      "security": {
+        "profile": {
+          "title": "Personal information",
+          "form.title": "Edit Profile",
+          "form.firstName.label": "First name",
+          "form.firstName.empty": "First name not provided",
+          "form.firstName.maxLength": "The first name cannot exceed 50 characters",
+          "form.lastName.label": "Last name",
+          "form.lastName.empty": "Last name not provided",
+          "form.lastName.maxLength": "The last name cannot exceed 50 characters",
+          "form.langKey.label": "Preferred language",
+          "form.langKey.empty": "Language not defined",
+          "form.langKey.options.fr": "French",
+          "form.langKey.options.en": "English",
+          "form.theme.label": "Theme",
+          "form.theme.dark": "Dark",
+          "form.theme.light": "Light",
+          "form.theme.empty": "Theme not defined",
+          "form.actions.cancel": "Cancel",
+          "form.actions.save": "Save Changes",
+          "actions.edit": "Edit my information",
+          "image.validate": "Validate",
+          "image.cancel": "Cancel",
+          "image.upload": "Upload image",
+          "alerts.updateError": "An error occurred during the update."
+        },
+        "login": {
+          "title": "Account login",
+          "description": "Your login identifier is used to access your account. It is <strong class=\"font-semibold\">not publicly visible</strong> and is never shared with third parties. You can change it at any time if needed.",
+          "label": "Your login",
+          "empty": "No login provided",
+          "form.title": "Edit Login",
+          "form.label": "Login",
+          "form.required": "Login is required",
+          "form.minLength": "The login must be at least 4 characters long",
+          "form.maxLength": "The login cannot exceed 50 characters",
+          "form.checking": "Checking...",
+          "form.unavailable": "Login already in use",
+          "form.actions.cancel": "Cancel",
+          "form.actions.save": "Save changes",
+          "edit": "Edit login",
+          "alerts.loginExists": "The email address is already in use.",
+          "alerts.updateSuccess": "Your login has been successfully updated.",
+          "alerts.updateError": "An error occurred."
+        },
+        "email": {
+          "title": "Account email address",
+          "description": "Your email address is used only for account recovery (forgotten password, identity verification). <strong class=\"font-semibold underlined\">It is never used for intrusive notifications or shared with third parties.</strong>",
+          "empty": "No email address provided",
+          "label": "Email",
+          "form.label": "Email",
+          "form.required": "The email address is required.",
+          "form.email": "The email address is not valid.",
+          "form.minLength": "The email address must be at least 5 characters long.",
+          "form.maxLength": "The email address cannot exceed 254 characters.",
+          "form.actions.cancel": "Cancel",
+          "form.actions.save": "Save",
+          "edit": "Edit email address",
+          "verified": "Verified",
+          "unverified": "Not verified",
+          "errorExists": "Email already in use.",
+          "alerts.emailExists": "The email address is already in use.",
+          "alerts.updateSuccess": "Your email has been successfully updated.",
+          "alerts.updateError": "An error occurred."
+        },
+        "password": {
+          "title": "Password Management",
+          "description": "Your password is stored securely and is never shared. To change your password, you must confirm the current one and choose a new one.",
+          "label": "Password",
+          "edit": "Change password",
+          "badge.secure": "Secure",
+          "hint": "Strengthen your security with a unique password.",
+          "form.title": "Change Password",
+          "form.currentPassword.label": "Current password",
+          "form.newPassword.label": "New password",
+          "form.confirmPassword.label": "Confirm password",
+          "form.confirmPassword.passwordsDoNotMatch": "The two passwords do not match.",
+          "form.required": "This field is required.",
+          "form.minLength": "The password must be at least 8 characters long.",
+          "form.maxLength": "The password cannot exceed 20 characters.",
+          "form.actions.cancel": "Cancel",
+          "form.actions.save": "Update password",
+          "alerts.success": "Your password has been updated.",
+          "alerts.invalidCurrentPassword": "The current password is incorrect.",
+          "alerts.error": "An error occurred while updating your password.\nPlease try again."
+        },
+        "deletion": {
+          "title": "Account deletion",
+          "description": "Account deletion is a delayed process. After the recovery period, all your data will be permanently deleted.",
+          "p1": "Deleting your account is a <strong>deferred</strong> process. Once the request is made, your account will be scheduled for deletion for <strong>{{ deletionDelayDays }}</strong> days.",
+          "p2": "Any login during this period will be considered as <strong>account recovery</strong>, and the deletion will be automatically cancelled.",
+          "p3": "After this delay, all your personal data, associated content, and related information will be <strong>permanently deleted</strong> and cannot be recovered.",
+          "deleteButton": "Delete my account",
+          "modal.title": "Deletion confirmation",
+          "modal.message": "This action is irreversible after the recovery period. To confirm, please enter your password.",
+          "alerts.deletionSuccess": "Your account has been successfully deleted.",
+          "alerts.deletionError": "An error occurred."
+        }
+      }
+    },
+    "shared": {
+      "date": {
+        "duration": {
+          "justNow": "Just now",
+          "singular": "{{count}} {{unit}} ago",
+          "plural": "{{count}} {{unit}}s ago",
+          "units.year": "year",
+          "units.month": "month",
+          "units.week": "week",
+          "units.day": "day",
+          "units.hour": "hour",
+          "units.minute": "minute",
+          "units.second": "second",
+          "short.year": "a",
+          "short.month": "m",
+          "short.week": "sem",
+          "short.day": "j",
+          "short.hour": "h",
+          "short.minute": "min",
+          "short.second": "s"
+        },
+        "format": {
+          "medium": "D MMM YYYY HH:mm",
+          "short": "D MMM HH:mm"
+        }
+      },
+      "confirmDialog": {
+        "actions.confirm": "Confirm",
+        "actions.cancel": "Cancel"
+      },
+      "trending": {
+        "header": "What's Trending",
+        "reactions": "🔥 {{count}}",
+        "timeAgo": "{{time}} ago",
+        "mostDiscussed.title": "Most Discussed",
+        "mostDiscussed.badge": "Hot",
+        "mostDiscussed.comments": "💬 {{count}}",
+        "mostDiscussed.engaged": "{{percentage}}% engaged",
+        "activeCommunities.title": "Active Communities",
+        "activeCommunities.postsThisWeek": "{{count}} posts this week",
+        "activeCommunities.follow": "+ Follow"
+      },
+      "textCollapse": {
+        "showMore": "Read more",
+        "showLess": "Show less"
+      },
+      "preferencesPanel": {
+        "title": "Settings",
+        "description": "Language & appearance",
+        "theme.light": "Light",
+        "theme.dark": "Dark",
+        "theme.system": "System"
+      }
+    },
+    "pages": {
+      "project": {
+        "foundations": {
+          "pageTitle": "Ngelmak — Foundations & Principles",
+          "title": "Foundations & Principles",
+          "intro": "Ngelmak is built on a set of sacred, non-negotiable principles that ensure the project's fidelity to its original vision. These foundations define our identity and protect the space from any commercial, political, or ideological drift.",
+          "free": {
+            "title": "Absolute Free Access",
+            "text": "All services offered by Ngelmak will always remain free. No premium features, no commissions, no subscriptions will ever be introduced. Free access is an ethical commitment, not a commercial argument."
+          },
+          "noProfit": {
+            "title": "Total Absence of Profit Motive",
+            "text": "Ngelmak is not a company. No intrusive advertising, no data selling, no partnerships contrary to our values will be tolerated. The project is a common good, not a product."
+          },
+          "dataProtection": {
+            "title": "Strict Data Protection",
+            "text": "User data will never be sold, shared, or exploited by third parties. Confidentiality and security are absolute commitments, upheld at every stage of the project's development and operation."
+          },
+          "communityGovernance": {
+            "title": "Community Governance",
+            "text": "Major decisions involve the community. The founder protects the vision, contributors enhance the tool, and the community guides its evolution. Ngelmak belongs to those who keep it alive."
+          },
+          "transparency": {
+            "title": "Total Transparency",
+            "text": "All decisions, technical developments, and financial contributions will be documented and accessible. Nothing will be hidden. Transparency is an essential pillar of trust and long-term sustainability."
+          }
+        },
+        "governance": {
+          "pageTitle": "Ngelmak — Governance & Rights",
+          "title": "Governance & Rights",
+          "intro": "Ngelmak's governance is based on a clear balance between protecting the founding vision, community participation, and transparency. Each actor plays an essential role in the project's stability and integrity.",
+          "founder": {
+            "title": "The Founder",
+            "text": "The founder holds the initial rights and ensures the coherence of the project. They protect the sacred principles, validate strategic directions, and ensure that Ngelmak is never diverted from its objectives."
+          },
+          "contributors": {
+            "title": "Contributors",
+            "text": "Contributors participate in development, writing, design, and improvement of the project. Their work is essential, but it always aligns with the founding principles."
+          },
+          "community": {
+            "title": "The Community",
+            "text": "The community occupies a central place. It proposes ideas, participates in decisions, reports issues, and contributes to collective reflection. Ngelmak belongs to those who use it."
+          },
+          "strategicDecisions": {
+            "title": "Strategic Decisions",
+            "text": "Any decision likely to affect the project's identity — sacred principles, economic model, governance — requires community consultation and founder validation. This mechanism protects Ngelmak from any drift or attempt at appropriation."
+          }
+        },
+        "informationSharing": {
+          "pageTitle": "Ngelmak — Information Sharing",
+          "title": "Information Sharing",
+          "intro": {
+            "p1": "Information sharing is the first functional module of Ngelmak. It allows members to publish analyses, reflections, testimonies, or teachings in a responsible and structured environment. The goal is not to produce content for visibility, but to contribute to a collective understanding of our realities.",
+            "p2": "Each publication must follow a rigorous, respectful, and publicly useful approach. Information sharing is a civic act: it commits the author and enriches the community."
+          },
+          "post": {
+            "title": "The Post: Central Unit of Expression",
+            "text": "The Post is the main form of expression on Ngelmak. It may be an analysis, an in-depth commentary, a testimony, or a personal reflection. It must present a clear intention, a minimal structure, and added value for the community.",
+            "list1": "Reasoned and honest content.",
+            "list2": "Context allowing the reader to understand the scope of the statement.",
+            "list3": "A contribution oriented toward the collective interest.",
+            "list4": "Respectful and responsible writing."
+          },
+          "encouraged": {
+            "title": "What Is Encouraged",
+            "text": "The module values content that enlightens, explains, or enriches reflection. Analyses, experience feedback, summaries, constructive criticism, and educational contributions are particularly appreciated."
+          },
+          "forbidden": {
+            "title": "What Is Forbidden",
+            "text": "To preserve the quality of the space, certain content is not allowed. This includes personal attacks, provocations, staged content without public utility, or publications lacking context or reflection.",
+            "list1": "Insults, mockery, or denigration.",
+            "list2": "False or manipulative content.",
+            "list3": "Raw reposts without analysis or added value.",
+            "list4": "Private information about a third party."
+          },
+          "comments": {
+            "title": "Comments",
+            "text": "Comments extend the dialogue. They must be reasoned, respectful, and oriented toward understanding. They are not impulsive reactions but contributions intended to enrich the discussion."
+          }
+        },
+        "mobility": {
+          "pageTitle": "Ngelmak — Mobility (coming soon)",
+          "title": "Mobility (coming soon)",
+          "intro": {
+            "p1": "The Mobility module will be the second major service of Ngelmak. Its goal is to facilitate travel between community members in a spirit of solidarity, responsibility, and sovereignty. Unlike commercial platforms, this service will be entirely free, with no commissions and no data exploitation.",
+            "p2": "The idea is simple: allow a driver to offer a trip, and a traveler to request one, while ensuring a safe, transparent, and respectful environment. This module aligns with Ngelmak's values: mutual aid, trust, and the common good."
+          },
+          "sovereignAlternative": {
+            "title": "A Sovereign Alternative",
+            "text": "Current mobility platforms rely on opaque commercial models, high commissions, and massive collection of personal data. Ngelmak offers a sovereign, independent, and non-profit alternative designed to meet real user needs without turning them into products."
+          },
+          "plannedFunctioning": {
+            "title": "Planned Functioning",
+            "list1": "A driver will be able to publish a trip with a departure point, destination, and schedule.",
+            "list2": "A traveler will be able to request a ride or join an existing trip.",
+            "list3": "Exchanges will take place in a secure and transparent environment.",
+            "list4": "No financial transaction will be integrated into the platform.",
+            "afterList": "The module will be deployed progressively to ensure its reliability and alignment with community needs."
+          },
+          "trustBasedService": {
+            "title": "A Trust-Based Service",
+            "text": "Mobility relies on mutual trust. Members will be able to evaluate their experience, report potential issues, and contribute to continuous improvement of the service. The community will play a central role in regulating and ensuring the quality of the module."
+          }
+        },
+        "vision": {
+          "pageTitle": "Ngelmak — Vision & Objectives",
+          "title": "Vision & Objectives",
+          "intro": "Ngelmak was born from a simple but essential observation: Africa does not have a sovereign digital space where its peoples can communicate freely, analyze their realities, and build their own narrative without depending on foreign platforms. Our vision is to build a durable, credible tool deeply rooted in the collective interest.",
+          "geopoliticalContext": {
+            "title": "Geopolitical Context",
+            "text": "Dominant platforms shape the world's perception of Africa, filter African voices, and impose narratives that are often distorted or hostile. This structural dependence deprives Africans of a space to document their experiences, protect their collective memory, and assert their intellectual sovereignty."
+          },
+          "whyNgelmak": {
+            "title": "Why Ngelmak",
+            "text": "Faced with this strategic void, Ngelmak offers a sovereign alternative built by Africans and for Africans. The project aims to provide a responsible, rigorous space for expression oriented toward collective understanding rather than visibility."
+          },
+          "objectives": {
+            "title": "Our Objectives",
+            "list1": "Create a sovereign, free, and ethical digital space.",
+            "list2": "Promote analysis, reflection, and constructive debate.",
+            "list3": "Enable Africans to reclaim control of their narrative.",
+            "list4": "Protect collective memory and lived experiences.",
+            "list5": "Build a durable, transparent, and non-profit community tool."
+          }
+        },
+        "roadmap": {
+          "pageTitle": "Ngelmak — Roadmap",
+          "title": "Roadmap",
+          "intro": "The roadmap presents the next steps in Ngelmak's development. It will evolve with the community's needs and member contributions.",
+          "shortTerm": {
+            "title": "Short Term",
+            "list1": "Launch of the information-sharing module.",
+            "list2": "Implementation of the reporting system.",
+            "list3": "Publication of the Vision, Principles, and Governance pages."
+          },
+          "mediumTerm": {
+            "title": "Medium Term",
+            "list1": "Deployment of the Mobility module.",
+            "list2": "Creation of user profiles.",
+            "list3": "Community contribution tools."
+          },
+          "longTerm": {
+            "title": "Long Term",
+            "list1": "Thematic spaces and structured debates.",
+            "list2": "Sovereign archives.",
+            "list3": "Collective analysis tools."
+          }
+        }
+      },
+      "contact": {
+        "pageTitle": "Ngelmak — Contact",
+        "title": "Contact",
+        "intro": {
+          "p1": "You can use this form to contact the Ngelmak project team. Whether you want to ask a question, suggest an idea, report an issue, or simply share a thought, we read every message carefully.",
+          "p2": "Ngelmak is a community-driven project built on transparency, accountability, and listening. Your contribution, whatever it may be, helps improve the space and strengthen our collective approach."
+        },
+        "writeToUs": "Write to us",
+        "form": {
+          "name.label": "Full name (or nickname)",
+          "name.placeholder": "Enter your name",
+          "name.required": "Name is required.",
+          "email.label": "Email address (optional)",
+          "email.placeholder": "Enter your email address",
+          "email.invalid": "The email address is not valid.",
+          "subject.label": "Subject",
+          "subject.placeholder": "Enter the subject",
+          "subject.required": "Subject is required.",
+          "subject.maxLength": "The subject must not exceed 100 characters.",
+          "message.label": "Message",
+          "message.placeholder": "Enter your message",
+          "message.required": "Message is required.",
+          "message.maxLength": "The message must not exceed 1000 characters.",
+          "submit": "Send"
+        }
+      },
+      "about": {
+        "pageTitle": "Ngelmak — About",
+        "title": "About Ngelmak",
+        "intro1": "Ngelmak is a pan-African project dedicated to creating a sovereign, free, and ethical digital space. It addresses a fundamental need: enabling Africans to communicate, analyze, debate, and build their own narrative without relying on foreign platforms that filter their voices or impose their narratives.",
+        "intro2": "The name Ngelmak, which means “courtyard” in Serer, refers to the traditional space where people gather to exchange, reflect, and make decisions together. This is precisely the role the project aims to restore to our digital space: a place of free expression, collective responsibility, and intellectual sovereignty.",
+        "why.title": "Why Ngelmak Exists",
+        "why.text1": "Africa evolves within an informational landscape dominated by foreign platforms that shape the perception of our realities. This dependency deprives Africans of a space to document their experiences, protect their collective memory, and assert their sovereignty. Narratives about us are often distorted, filtered, or instrumentalized.",
+        "why.text2": "Faced with this strategic void, Ngelmak offers a credible, sustainable, and independent alternative, built by Africans and for Africans. The project aims to provide a space for responsible, rigorous expression oriented toward the common good.",
+        "vision.title": "Our Vision",
+        "vision.text1": "Ngelmak is rooted in a pan-African vision based on unity, dignity, and intellectual sovereignty. Despite our linguistic, cultural, or ideological differences, we share a common condition: being perceived from the outside through reductive or dehumanizing narratives.",
+        "vision.text2": "The project aims to enable Africans to regain control over their voice, their image, and their history, while fully participating in international discussions with their own analyses and perspectives.",
+        "building.title": "What We Are Building",
+        "building.text1": "Ngelmak is not a commercial company but a community tool founded on solidarity, responsibility, and the common good. The project will evolve gradually, starting with modest but essential features, and will grow over time thanks to community contributions.",
+        "building.text2": "The project is built on sacred principles: absolute free access, complete absence of profit motives, strict data protection, transparency, and community governance. These foundations ensure that Ngelmak remains a free, ethical, and sovereign space.",
+        "collective.title": "A Collective Initiative",
+        "collective.text1": "Although the founder holds the initial rights and safeguards the vision, Ngelmak belongs to its community. Users can propose ideas, contribute to development, participate in decisions, and help shape the future of the project.",
+        "collective.text2": "Ngelmak is an initiative built with rigor, conviction, and responsibility, designed to sustainably serve the interests of Africans and all who share this vision."
+      },
+      "community": {
+        "pageTitle": "Ngelmak — Community",
+        "title": "Community",
+        "intro1": "The community is the living heart of Ngelmak. It brings together people who wish to reflect, share, analyze, and contribute to the construction of a sovereign, free, and responsible digital space. Each member plays an essential role in the quality of exchanges and in the evolution of the project.",
+        "intro2": "Unlike traditional platforms focused on visibility or competition, Ngelmak values contribution, rigor, and responsibility. The community is not a passive audience: it actively participates in moderation, governance, decision-making, and the continuous improvement of the space.",
+        "role.title": "Role of the Community",
+        "role.text": "Members can propose ideas, report harmful behavior, participate in discussions, contribute to development, and help maintain a healthy environment. Their involvement ensures that Ngelmak remains a collective space, built by and for its users.",
+        "role.list1": "Participate in debates and enrich discussions.",
+        "role.list2": "Contribute to the quality of exchanges through thoughtful analysis.",
+        "role.list3": "Report behaviors that go against the principles of the project.",
+        "role.list4": "Propose improvements or feature ideas.",
+        "role.list5": "Take part in community decisions when necessary.",
+        "sovereign.title": "A Sovereign Community",
+        "sovereign.text1": "Ngelmak belongs to its community. The project does not depend on any company, institution, or external actor. This independence ensures that decisions are made in the collective interest, without commercial or political pressure.",
+        "sovereign.text2": "Every member, regardless of background or origin, can contribute to building a sovereign, ethical, and sustainable African digital space. The community is the force that allows the project to exist, grow stronger, and evolve."
+      },
+      "donations": {
+        "pageTitle": "Ngelmak — Support",
+        "title": "Support Ngelmak",
+        "intro1": "Ngelmak is a completely free, independent, and non-profit project. Donations help cover essential technical costs and ensure that the platform remains sovereign, ethical, and free from outside influence.",
+        "intro2": "Contributing is a voluntary act. Every donation, regardless of its amount, helps strengthen a digital African space built by and for its community.",
+        "methods.title": "Support Methods",
+        "methods.buyMeCoffee": "Buy Me a Coffee",
+        "methods.buyMeCoffeeAccess": "Safe & fast",
+        "methods.buyMeCoffeeDescription": "One-time support",
+        "methods.liberapay": "Liberapay",
+        "methods.liberapayAccess": "Monthly",
+        "methods.liberapayDescription": "Recurring regular support",
+        "methods.patreon": "Patreon",
+        "methods.patreonAccess": "Exclusive",
+        "methods.patreonDescription": "Monthly membership",
+        "methods.paypal": "PayPal",
+        "methods.paypalAccess": "Easy",
+        "methods.paypalDescription": "PayPal account",
+        "methods.stripe": "Stripe",
+        "methods.stripeAccess": "Safe & fast",
+        "methods.stripeDescription": "Secure bank card",
+        "form.title": "Record a donation",
+        "form.amount.label": "Donation amount (€)",
+        "form.amount.placeholder": "Ex: 5",
+        "form.amount.validation.min": "The donation amount must be greater than 0",
+        "form.amount.validation.required": "The donation amount is required",
+        "form.name.label": "Name",
+        "form.name.validation.maxLength": "The name cannot exceed 100 characters",
+        "form.message.label": "Message (optional)",
+        "form.message.placeholder": "A word for the community (optional)",
+        "form.message.validation.maxLength": "The message cannot exceed 200 characters",
+        "form.submit": "Send donation",
+        "stats.title": "Statistics",
+        "stats.total": "Total donations",
+        "stats.contributors": "Contributors",
+        "stats.average": "Average donation",
+        "stats.last": "Last donation",
+        "history.title": "Donation history",
+        "history.intro": "For transparency, the latest donations appear below. Contributions are anonymized to protect members' privacy.",
+        "history.emptyAmount": "— €",
+        "history.emptyMessage": "No donations yet"
+      },
+      "moderation": {
+        "pageTitle": "Ngelmak — Moderation",
+        "title": "Moderation",
+        "intro1": "Moderation on Ngelmak is based on a clear ethic: protecting the dignity of members, ensuring the quality of exchanges, and preserving a space for responsible expression. It is never intended to censor ideas, but to maintain an atmosphere of respect, rigor, and constructive reflection.",
+        "intro2": "Moderators intervene only when the fundamental principles of the project are threatened: personal attacks, malicious behavior, violations of essential rules, or deliberate degradation of the debate. Their role is to support the community, not control it.",
+        "principles.title": "Principles of Moderation",
+        "principles.list1": "Absolute respect for the dignity of every member.",
+        "principles.list2": "Neutrality and absence of ideological judgment.",
+        "principles.list3": "Interventions limited to harmful behaviors.",
+        "principles.list4": "Graduated and always justified sanctions.",
+        "principles.list5": "Possibility to contest any decision.",
+        "service": "Moderation is a service provided to the community. It protects the space, encourages responsibility, and ensures that Ngelmak remains a place of collective reflection and intellectual sovereignty.",
+        "apply.title": "Become a Moderator",
+        "apply.intro": "Members who wish to contribute more can submit their application. Moderation is a voluntary commitment based on responsibility, patience, and understanding of the project's principles.",
+        "apply.mustLogin": "You must be logged in to apply as a moderator.",
+        "apply.signin": "Sign in",
+        "apply.signup": "Sign up",
+        "apply.pending": "Your moderation request is being processed. Thank you for your patience.",
+        "apply.requestedOn": "Requested on",
+        "apply.fullName": "Full name",
+        "apply.motivation.label": "Why do you want to become a moderator?",
+        "apply.motivation.required": "This field is required.",
+        "apply.motivation.maxLength": "The motivation must not exceed 500 characters.",
+        "apply.submit": "Submit request",
+        "apply.alreadyModerator": "You are already a moderator."
+      },
+      "policies": {
+        "pageTitle": "Ngelmak — Policies & Commitments",
+        "title": "Policies & Commitments",
+        "intro": "Ngelmak's policies are based on sacred, intangible, and non-negotiable principles. They ensure the protection of users, the sovereignty of the project, and fidelity to its founding vision. These commitments define what Ngelmak is, what it protects, and what it refuses to become.",
+        "free.title": "Absolute Free Access",
+        "free.text1": "All services offered by Ngelmak will always remain free, without exception. No feature will be paid, no commission will be taken, and no access will be conditioned by a subscription or payment.",
+        "free.text2": "Free access is not a commercial argument, but a fundamental ethical commitment ensuring that the platform remains a common good accessible to all.",
+        "nonprofit.title": "Total Absence of Profit Motive",
+        "nonprofit.text1": "Ngelmak is not intended to generate revenue, attract investors, or become a lucrative company. It is a community tool designed to meet collective needs, not to serve private interests.",
+        "nonprofit.text2": "No intrusive advertising, no data selling, and no commercial partnership contrary to the project's values will ever be implemented. Ngelmak is and will remain non-profit.",
+        "data.title": "Strict Data Protection",
+        "data.text1": "No data will be sold, shared, or exploited by third parties in any form. Information entrusted by users will not be exchanged or used for commercial, political, or advertising purposes.",
+        "data.text2": "Confidentiality and data security are absolute commitments, respected at every stage of the project's development, operation, and evolution.",
+        "transparency.title": "Total Transparency",
+        "transparency.text1": "All major decisions, technical evolutions, strategic orientations, and governance choices will be documented and accessible to all. This transparency also applies to the use of donations, which will be subject to clear, public, and verifiable tracking.",
+        "transparency.text2": "Nothing related to the functioning, financing, or future of the project will be hidden or decided in the shadows. Transparency is an essential pillar of trust and long-term sustainability.",
+        "governance.title": "Rights & Governance",
+        "governance.text1": "The founder holds the initial copyright and ensures the protection of the vision. The project is published under a GNU-type open-source license, ensuring that the code remains free, accessible, and modifiable by all.",
+        "governance.text2": "Governance is based on three levels: the founder, the contributors, and the community. No major change can be adopted without community consultation and validation by the founder.",
+        "governance.text3": "Strategic decisions — modification of sacred principles, introduction of paid services, license changes, privatization, or any evolution likely to divert the project — are strictly regulated and require a rigorous validation process.",
+        "commitment.title": "Commitment to the Community",
+        "commitment.text1": "Ngelmak belongs to those who use it. The community can propose ideas, vote on certain orientations, report issues, and contribute to the evolution of the project.",
+        "commitment.text2": "Ngelmak's policies are designed to protect this shared space, ensure its integrity, and guarantee its continuity in alignment with its founding values."
+      },
+      "reports": {
+        "pageTitle": "Ngelmak — Reporting",
+        "title": "Reporting",
+        "intro1": "The reporting system allows the community to protect the quality of the expression space. It is not used to censor opinions, but to identify harmful behaviors or actions that go against Ngelmak's fundamental principles.",
+        "intro2": "In an environment built on responsibility and rigor, reporting is a civic tool. It helps maintain a climate of respect, dignity, and constructive reflection for all members.",
+        "what.title": "What Can Be Reported",
+        "what.text": "Reports concern only behaviors that harm the quality of the debate or undermine the dignity of others. They must never be used to challenge a different opinion or analysis.",
+        "what.list1": "Personal attacks, insults, or degrading remarks.",
+        "what.list2": "Clearly false or manipulative content.",
+        "what.list3": "Violations of the project's sacred principles.",
+        "what.list4": "Provocations or disruptive behavior.",
+        "what.list5": "Publication of private or sensitive information.",
+        "process.title": "Process and Transparency",
+        "process.text": "When content is reported, it is reviewed according to clear and public criteria. Some reports may be made visible to ensure transparency and prevent abuse. The goal is to protect the space, not to impose arbitrary sanctions.",
+        "appeal.title": "Appeal",
+        "appeal.text": "Any user may request a review if they believe a report or decision concerning them is unjustified. Appeals are an integral part of the process and ensure fairness within the system."
+      }
+    }
+  }
+}

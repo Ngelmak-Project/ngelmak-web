@@ -21,15 +21,11 @@ yarn-error.log
 *.sublime-workspace
 
 # Visual Studio Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
+.vscode
 .history/*
 
 # Miscellaneous
-/.angular/cache
+/.angular
 .sass-cache/
 /connect.lock
 /coverage
@@ -41,3 +37,38 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Capacitor native platforms (regenerated, not committed)
+android/
+ios/
+
+# Keep Capacitor config files
+!android/app/src/main/assets/capacitor.config.json
+!ios/App/App/capacitor.config.json
+
+# Capacitor asset generator output
+resources/android/
+resources/ios/
+
+# Android build junk
+android/.gradle/
+android/app/build/
+android/build/
+*.apk
+*.aab
+
+# iOS build junk
+ios/build/
+ios/Pods/
+ios/DerivedData/
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+
+# VS Code workspace history
+.history/

@@ -1,0 +1,130 @@
+@if (activeChannel()) {
+<div class="relative">
+  <!-- Composer Trigger -->
+  <div
+    class="rounded-2xl border border-gray-200 bg-white p-3 shadow-sm transition-all hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+    <div class="flex items-center gap-3">
+
+      <!-- Avatar -->
+      <div
+        class="shrink-0 flex items-center justify-center rounded-full shadow-sm w-11 h-11 overflow-hidden bg-gray-100 text-gray-600 dark:bg-slate-800 dark:text-gray-300">
+        @if (activeChannel().avatar) {
+        <img [src]="activeChannel().avatar" alt="Avatar" class="object-cover w-full h-full" />
+        } @else {
+        <span class="text-sm font-bold">{{ activeChannel() | channelInitials }}</span>
+        }
+      </div>
+
+      <!-- Placeholder Button -->
+      <button (click)="showDialog.set(true)"
+        class="flex-1 rounded-full border border-gray-200 bg-gray-50 px-4 py-2.5 text-left text-sm text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-400 dark:hover:bg-slate-700 dark:hover:text-gray-200"
+        translate="ngelmakTranslation.entities.comment.update.composer.placeholder">
+        Répondre...
+      </button>
+
+      <!-- Write Button: Brand Green -->
+      <button (click)="showDialog.set(true)"
+        class="shrink-0 flex items-center gap-2 rounded-full bg-green-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-green-700 dark:bg-green-500 dark:hover:bg-green-400 dark:text-slate-950">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M12 5v14M5 12h14" />
+        </svg>
+        <span class="hidden sm:inline"
+          translate="ngelmakTranslation.entities.comment.update.composer.write">Commenter</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Dialog -->
+  @if (showDialog() && activeChannel()) {
+  <!-- Backdrop -->
+  <div class="fixed inset-0 z-50 bg-gray-900/50 backdrop-blur-sm dark:bg-black/60" (click)="showDialog.set(false)">
+  </div>
+
+  <!-- Modal Content -->
+  <div @fadeInOutDown class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div
+      class="relative flex flex-col w-full max-w-xl max-h-[90vh] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <!-- Body -->
+      <div class="flex flex-col flex-1 min-h-0">
+        <!-- Textarea + Errors -->
+        <div class="flex-shrink-0 px-6 py-4">
+          <textarea [field]="commentForm.content" id="content" rows="4"
+            class="w-full text-lg font-light text-gray-900 bg-transparent border-0 outline-none resize-none focus:ring-0 placeholder-gray-400 dark:text-gray-100 dark:placeholder-gray-500"
+            [placeholder]="('ngelmakTranslation.entities.comment.update.content.placeholder' | translate)"></textarea>
+
+          <div class="flex justify-between items-start gap-3 w-full mt-2">
+            <div class="text-left flex-1">
+              @if (commentForm.content().dirty()) {
+              @for (error of commentForm.content().errors(); track error) {
+              <p class="text-red-600 dark:text-red-500 leading-tight">
+                {{ error.message | translate }}
+              </p>
+              } }
+            </div>
+
+            <div class="whitespace-nowrap text-xs text-gray-400 dark:text-gray-500"
+              [class.text-red-600]="commentForm.content().value().length >= commentForm.content().maxLength()">
+              {{ commentForm.content().value().length }} / {{ commentForm.content().maxLength() }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Image Preview (Scrollable) -->
+        <div class="flex-1 px-6 overflow-y-auto">
+          @if (selectedFile()) {
+          <app-image-viewer [images]="[selectedFile()]" (ondelete)="removeFile()" />
+          }
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div
+        class="flex-shrink-0 px-6 py-4 border-t border-gray-200 bg-gray-50 dark:border-slate-800 dark:bg-slate-900/50">
+        <div class="flex items-center justify-between gap-3">
+
+          <!-- File Picker -->
+          <div class="flex items-center">
+            @if (withAttach()) {
+            <app-file-picker [allowMultiple]="false" [isDisabled]="isSaving()" [fileCategories]="['image']"
+              (filesSelected)="addFiles($event)" />
+            }
+          </div>
+
+          <!-- Actions -->
+          <div class="flex items-center gap-2">
+            <button (click)="cancel()" [disabled]="isSaving()"
+              class="text-sm font-medium px-4 py-2.5 text-gray-700 dark:text-gray-300 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg transition-colors hover:bg-gray-50 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              translate="ngelmakTranslation.entities.comment.update.cancel">
+              Annuler
+            </button>
+
+            <button (click)="save()" [disabled]="commentForm().invalid() || isSaving()"
+              class="flex items-center gap-2 px-6 py-2.5 text-sm font-semibold text-white rounded-lg shadow-sm transition-colors bg-green-600 hover:bg-green-700 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed dark:bg-green-500 dark:hover:bg-green-400 dark:text-slate-950 dark:disabled:bg-slate-800 dark:disabled:text-gray-500">
+              @if (isSaving()) {
+              <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                </path>
+              </svg>
+              } @else {
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" d="M12 5v14M5 12h14" />
+              </svg>
+              }
+              <span>
+                {{ comment()?.id
+                ? ('ngelmakTranslation.entities.comment.update.saveUpdate' | translate)
+                : ('ngelmakTranslation.entities.comment.update.savePublish' | translate)
+                }}
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  }
+</div>
+}

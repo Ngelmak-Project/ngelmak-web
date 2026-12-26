@@ -1,0 +1,457 @@
+<div
+  class="p-4 bg-white block sm:flex items-center justify-between border-b border-gray-200 lg:mt-1.5 dark:bg-gray-800 dark:border-gray-700"
+>
+  <div class="flex flex-col gap-5 w-full mb-1">
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">
+      Liste des utilisateurs
+    </h1>
+
+    <div
+      class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between p-6 bg-gradient-to-r from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm"
+    >
+      <!-- Left Section: Filters -->
+      <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+        <!-- Date Range Filter -->
+        <div class="relative">
+          <button
+            (click)="toggleDateFilter()"
+            class="w-full inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 dark:focus:ring-offset-slate-900 transition-all duration-200 shadow-sm hover:shadow-md"
+            [attr.aria-expanded]="isDateFilterOpen()"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                fill-rule="evenodd"
+                d="M6 2a1 1 0 00-1 1v2H4a2 2 0 00-2 2v2h16V7a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v2H7V3a1 1 0 00-1-1zm0 5H4v6a2 2 0 002 2h12a2 2 0 002-2V7h-2v1a1 1 0 11-2 0V7H8v1a1 1 0 11-2 0V7z"
+                clip-rule="evenodd"
+              ></path>
+            </svg>
+            <span>{{ selectedDateRange() }}</span>
+            <svg
+              class="w-4 h-4 transition-transform"
+              [class.rotate-180]="isDateFilterOpen()"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 14l-7 7m0 0l-7-7m7 7V3"
+              ></path>
+            </svg>
+          </button>
+
+          <!-- Date Filter Dropdown -->
+          @if (isDateFilterOpen()) {
+            <div
+              class="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-slate-200 dark:border-slate-700 z-20 overflow-hidden"
+            >
+              <ul class="py-2">
+                @for (option of dateRangeOptions; track option.value) {
+                  <li>
+                    <button
+                      (click)="selectDateRange(option)"
+                      [class.bg-blue-50]="selectedDateRange() === option.label"
+                      [class.dark:bg-blue-900]="selectedDateRange() === option.label"
+                      class="w-full text-left px-4 py-2.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors duration-150 flex items-center justify-between"
+                    >
+                      <span>{{ option.label }}</span>
+                      @if (selectedDateRange() === option.label) {
+                        <svg
+                          class="w-4 h-4 text-blue-600 dark:text-blue-400"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            clip-rule="evenodd"
+                          ></path>
+                        </svg>
+                      }
+                    </button>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <!-- Divider (hidden on mobile) -->
+        <div class="hidden sm:block w-px h-6 bg-slate-300 dark:bg-slate-600"></div>
+      </div>
+
+      <!-- Right Section: Search -->
+      <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+        <div class="relative flex-1 sm:flex-none sm:w-80">
+          <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+            <svg
+              class="w-5 h-5 text-slate-400 dark:text-slate-500"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                clip-rule="evenodd"
+              ></path>
+            </svg>
+          </div>
+
+          <input
+            #searchInput
+            type="text"
+            [value]="query()"
+            (input)="query.set($any($event.target).value)"
+            (keydown.enter)="search()"
+            placeholder="Rechercher par login, email, prénom, nom..."
+            class="w-full pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:focus:ring-blue-400 transition-all duration-200 shadow-sm placeholder-slate-400 dark:placeholder-slate-500"
+          />
+
+          <!-- Clear button (appears when input has value) -->
+          @if (query()) {
+            <button
+              (click)="clearSearch()"
+              class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+              type="button"
+              aria-label="Effacer la recherche"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fill-rule="evenodd"
+                  d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </button>
+          }
+        </div>
+
+        <!-- Search Button -->
+        <button
+          (click)="search()"
+          [disabled]="!validForSearch()"
+          class="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 dark:from-blue-600 dark:to-blue-700 dark:hover:from-blue-700 dark:hover:to-blue-800 rounded-lg border border-blue-700 dark:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-md hover:shadow-lg whitespace-nowrap"
+          [attr.aria-busy]="isLoading()"
+        >
+          @if (isLoading()) {
+            <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              ></circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              ></path>
+            </svg>
+          } @else {
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              ></path>
+            </svg>
+          }
+          <span class="hidden sm:inline-block">Rechercher</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+      <!-- USER TABLE -->
+      <table
+        class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400 rounded-md overflow-hidden shadow-md"
+      >
+        <thead
+          class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"
+        >
+          <tr>
+            <th scope="col" class="px-6 py-3">Nom</th>
+            <th scope="col" class="px-6 py-3">Roles</th>
+            <th scope="col" class="px-6 py-3">Date création</th>
+            <th scope="col" class="px-6 py-3">Etat</th>
+            <th scope="col" class="py-3"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users(); track $index) {
+            <tr
+              class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600"
+            >
+              <th
+                scope="row"
+                class="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap dark:text-white"
+              >
+                @if (user.imageUrl) {
+                  <img
+                    [src]="user.imageUrl"
+                    alt="User avatar"
+                    class="rounded-full w-10 h-10 object-cover"
+                  />
+                } @else {
+                  <div
+                    class="flex items-center justify-center rounded-full w-10 h-10 text-sm font-semibold uppercase text-white bg-blue-500 dark:bg-blue-600"
+                  >
+                    {{ getAvatarInitial(user) }}
+                  </div>
+                }
+                <div class="ps-3">
+                  <div class="text-base font-semibold">
+                    {{ getDisplayName(user) }}
+                  </div>
+                  <div class="font-normal text-gray-500 text-xs">
+                    {{ user.email || user.login || 'No contact info' }}
+                  </div>
+                </div>
+              </th>
+              <td class="px-6 py-4">
+                <div class="flex flex-wrap gap-1">
+                  @for (authority of user.authorities; track authority.name) {
+                    <span
+                      class="inline-flex items-center rounded-full bg-blue-100 dark:bg-blue-900 px-2.5 py-0.5 text-xs font-medium text-blue-800 dark:text-blue-200"
+                    >
+                      {{ authority.name.split('_').pop() }}
+                    </span>
+                  }
+                </div>
+              </td>
+
+              <td class="px-6 py-4">{{ user.createdAt | formatMediumDatetime }}</td>
+              <td class="px-6 py-4">
+                <div class="flex items-center">
+                  @if (user.blocked) {
+                    <span class="h-2.5 w-2.5 rounded-full bg-red-500 me-2"></span>
+                    <span class="text-red-500">Bloqué</span>
+                  } @else if (user.activated) {
+                    <span class="h-2.5 w-2.5 rounded-full bg-green-500 me-2"></span>
+                    <span class="text-green-500">Activé</span>
+                  } @else {
+                    <span class="h-2.5 w-2.5 rounded-full bg-gray-500 me-2"></span>
+                    <span class="text-gray-500">Désactivé</span>
+                  }
+                </div>
+              </td>
+              <td class="py-4">
+                <!-- Dropdown wrapper -->
+                <div class="relative ml-auto">
+                  <!-- Trigger button -->
+                  <button
+                    class="p-1 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+                    (click)="openMenu.set(openMenu() === $index ? -1 : $index)"
+                  >
+                    <svg
+                      class="w-6 h-6 text-gray-800 dark:text-white"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        d="M12 6h.01M12 12h.01M12 18h.01"
+                      />
+                    </svg>
+                  </button>
+
+                  <!-- Dropdown menu -->
+                  @if (openMenu() === $index) {
+                    <ul
+                      class="absolute right-0 mt-1 w-32 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-lg py-1 text-xs text-gray-700 dark:text-gray-200 animate-fadeIn p-1 z-10"
+                    >
+                      <li>
+                        <button
+                          [disabled]="loadingSignal()"
+                          (click)="toggleBlock(user)"
+                          class="w-full inline-flex items-center justify-between text-left px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+                        >
+                          @if (user.blocked) {
+                            Débloquer
+                          } @else {
+                            Bloquer
+                          }
+                          <svg
+                            class="w-4 h-4"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M5 14v7M5 4.971v9.541c5.6-5.538 8.4 2.64 14-.086v-9.54C13.4 7.61 10.6-.568 5 4.97Z"
+                            />
+                          </svg>
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          [disabled]="user.activated"
+                          class="w-full inline-flex items-center justify-between text-left px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition disabled:cursor-not-allowed disabled:text-gray-400 disabled:hover:bg-transparent"
+                        >
+                          Activer
+                          <svg
+                            class="w-4 h-4"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M8.5 11.5 11 14l4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                            />
+                          </svg>
+                        </button>
+                      </li>
+                    </ul>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <!-- PAGINATION -->
+      <nav
+        class="w-full p-4 flex items-center justify-between border-t border-gray-200 dark:border-gray-700"
+      >
+        <form class="mx-auto flex items-center space-x-3">
+          <!-- Previous -->
+          <button
+            type="button"
+            class="flex items-center justify-center px-3 h-9 text-sm font-medium text-gray-300 bg-gray-800 border border-gray-700 rounded-lg hover:bg-gray-700 hover:text-white disabled:cursor-not-allowed disabled:bg-gray-700 disabled:text-gray-500"
+            (click)="prevPage()"
+            [disabled]="currentPage() === 1"
+          >
+            <svg
+              class="w-3.5 h-3.5 me-2 rtl:rotate-180"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 14 10"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 5H1m0 0 4 4M1 5l4-4"
+              />
+            </svg>
+            Précédent
+          </button>
+
+          <!-- Page Size Selector -->
+          <div class="relative">
+            <button
+              (click)="hidePageSizeOptions.set(!hidePageSizeOptions())"
+              type="button"
+              id="pageSize"
+              class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-48 text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 focus:outline-none focus:ring-0 focus:border-blue-600 dark:focus:border-blue-500 peer text-left"
+            >
+              {{ pageSize() }} / page
+            </button>
+
+            <label
+              for="pageSize"
+              class="absolute flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4"
+            >
+              Taille de page
+            </label>
+
+            @if (!hidePageSizeOptions()) {
+              <div
+                class="absolute bottom-14 left-0 z-10 w-full bg-white dark:bg-gray-700 rounded-lg shadow-sm border border-gray-200 dark:border-gray-600"
+              >
+                <ul class="p-2 text-sm text-gray-700 dark:text-gray-200">
+                  <li>
+                    <button
+                      type="button"
+                      (click)="changePageSize(20)"
+                      class="inline-flex w-full rounded-md px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                    >
+                      <div class="inline-flex items-center gap-2">20 / page</div>
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      (click)="changePageSize(50)"
+                      class="inline-flex w-full rounded-md px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                    >
+                      <div class="inline-flex items-center gap-2">50 / page</div>
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      (click)="changePageSize(100)"
+                      class="inline-flex w-full rounded-md px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                    >
+                      <div class="inline-flex items-center gap-2">100 / page</div>
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            }
+          </div>
+
+          <!-- Current Page Input -->
+          <div class="relative">
+            <input
+              type="text"
+              id="page"
+              [value]="currentPage()"
+              (change)="goToPage(+$event.target.value)"
+              class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-20 text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 focus:outline-none focus:ring-0 peer"
+              placeholder=" "
+            />
+            <label
+              for="page"
+              class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto"
+              >Page</label
+            >
+          </div>
+
+          <!-- Next -->
+          <button
+            type="button"
+            class="flex items-center justify-center px-3 h-9 text-sm font-medium text-gray-300 bg-gray-800 border border-gray-700 rounded-lg hover:bg-gray-700 hover:text-white disabled:cursor-not-allowed disabled:bg-gray-700 disabled:text-gray-500"
+            (click)="nextPage()"
+            [disabled]="!hasNextPage()"
+          >
+            Suivant
+            <svg
+              class="w-3.5 h-3.5 ms-2 rtl:rotate-180"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 14 10"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M1 5h12m0 0L9 1m4 4L9 9"
+              />
+            </svg>
+          </button>
+        </form>
+      </nav>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<div
+  class="flex flex-col gap-2 min-w-72 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-slate-900 p-3 shadow-xl">
+  <!-- Month Nav -->
+  <div class="flex items-center justify-between">
+    <button type="button" (click)="prevMonth()"
+      class="inline-flex place-items-center p-2 rounded-lg text-gray-500 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white transition">
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <span class="text-base font-semibold text-gray-900 dark:text-slate-200">{{ monthLabel() }}</span>
+    <button type="button" (click)="nextMonth()"
+      class="inline-flex place-items-center p-2 rounded-lg text-gray-500 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white transition">
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Weekday Headers — separate grid -->
+  <div class="grid grid-cols-7 text-center">
+    @for (d of weekDays; track $index) {
+    <span class="text-xs font-medium text-gray-500 dark:text-slate-500 py-1">{{ d }}</span>
+    }
+  </div>
+
+  <!-- Days Grid — 7 columns, blanks + days fill naturally -->
+  <div class="grid grid-cols-7 gap-1">
+    @for (day of daysInMonth(); track $index) {
+    @if (day.blank) {
+    <span class="aspect-square"></span>
+    } @else {
+    <button type="button" (click)="selectDay(day.date!)" [disabled]="isDisabled(day.date!)"
+      [class]="dayCellClass(day.date!)">
+      {{ day.num }}
+    </button>
+    }
+    }
+  </div>
+</div>

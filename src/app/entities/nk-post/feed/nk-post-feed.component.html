@@ -1,0 +1,198 @@
+<div class="flex flex-col justify-center gap-2 md:gap-4 p-2 md:p-5">
+  <!-- POST UPDATE -->
+  <app-post-update (onsaved)="handlePostSaved($event)" />
+
+  <!-- Filters row -->
+  <section clickOutside (onClickOutside)="toggleFilter(true)" class="flex flex-col gap-4">
+    <!-- Top row: tabs + mobile toggle -->
+    <div class="flex items-center gap-2 flex-nowrap relative">
+      <!-- Tabs -->
+
+      <div
+        class="flex items-center gap-1 overflow-x-auto flex-nowrap snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+          class="shrink-0 truncate sm:truncate-0 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-600 transition-colors duration-300 hover:bg-gray-100 hover:text-gray-900 dark:border-slate-800 dark:bg-slate-900 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-gray-100 sm:px-5 sm:py-2 sm:text-sm [&.active]:border-green-600 [&.active]:bg-green-600 [&.active]:text-white [&.active]:hover:bg-green-600 [&.active]:hover:text-white dark:[&.active]:border-green-400 dark:[&.active]:bg-green-400 dark:[&.active]:text-slate-950 dark:[&.active]:hover:bg-green-400 dark:[&.active]:hover:text-slate-950"
+          translate="ngelmakTranslation.entities.post.feed.navigation.feed">
+          Feed
+        </a>
+
+        <!-- Month: Set date range to this month, apply filters, stay on current route -->
+        <button (click)="applyMonthFilter()" [class.active]="view() === 'month'"
+          class="shrink-0 truncate sm:truncate-0 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-600 transition-colors duration-300 hover:bg-gray-100 hover:text-gray-900 dark:border-slate-800 dark:bg-slate-900 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-gray-100 sm:px-5 sm:py-2 sm:text-sm [&.active]:border-green-600 [&.active]:bg-green-600 [&.active]:text-white [&.active]:hover:bg-green-600 [&.active]:hover:text-white dark:[&.active]:border-green-400 dark:[&.active]:bg-green-400 dark:[&.active]:text-slate-950 dark:[&.active]:hover:bg-green-400 dark:[&.active]:hover:text-slate-950">
+          <span translate="ngelmakTranslation.entities.post.feed.navigation.month" class="sm:hidden">Month</span>
+          <span translate="ngelmakTranslation.entities.post.feed.navigation.thismonth" class="hidden sm:inline">This
+            Month</span>
+        </button>
+
+        <!-- Week: Set date range to this week, apply filters, stay on current route -->
+        <button (click)="applyWeekFilter()" [class.active]="view() === 'week'"
+          class="shrink-0 truncate sm:truncate-0 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-600 transition-colors duration-300 hover:bg-gray-100 hover:text-gray-900 dark:border-slate-800 dark:bg-slate-900 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-gray-100 sm:px-5 sm:py-2 sm:text-sm [&.active]:border-green-600 [&.active]:bg-green-600 [&.active]:text-white [&.active]:hover:bg-green-600 [&.active]:hover:text-white dark:[&.active]:border-green-400 dark:[&.active]:bg-green-400 dark:[&.active]:text-slate-950 dark:[&.active]:hover:bg-green-400 dark:[&.active]:hover:text-slate-950">
+          <span translate="ngelmakTranslation.entities.post.feed.navigation.week" class="sm:hidden">Week</span>
+          <span translate="ngelmakTranslation.entities.post.feed.navigation.thisweek" class="hidden sm:inline">This
+            Week</span>
+        </button>
+
+        <a routerLink="/trending" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+          class="shrink-0 truncate sm:truncate-0 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-600 transition-colors duration-300 hover:bg-gray-100 hover:text-gray-900 dark:border-slate-800 dark:bg-slate-900 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-gray-100 sm:px-5 sm:py-2 sm:text-sm [&.active]:border-green-600 [&.active]:bg-green-600 [&.active]:text-white [&.active]:hover:bg-green-600 [&.active]:hover:text-white dark:[&.active]:border-green-400 dark:[&.active]:bg-green-400 dark:[&.active]:text-slate-950 dark:[&.active]:hover:bg-green-400 dark:[&.active]:hover:text-slate-950"
+          translate="ngelmakTranslation.entities.post.feed.navigation.trending">
+          Trending
+        </a>
+      </div>
+
+      <!-- Filter Toggle Button -->
+      <button type="button" (click)="toggleFilter()"
+        class="ml-auto shrink-0 truncate sm:truncate-0 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-600 transition-colors duration-300 hover:bg-gray-100 hover:text-gray-900 dark:border-slate-800 dark:bg-slate-900 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-gray-100 sm:px-5 sm:py-2 sm:text-sm"
+        [attr.aria-expanded]="filters().filtersOpen" aria-controls="feed-filter-panel">
+        <span class="sr-only" translate="ngelmakTranslation.entities.post.feed.filter.toggle">Filters</span>
+        <svg class="h-5 w-5 text-gray-500 dark:text-gray-400 sm:hidden" fill="none" stroke="currentColor"
+          viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+        </svg>
+        <span translate="ngelmakTranslation.entities.post.feed.navigation.filters"
+          class="hidden sm:inline">Filters</span>
+      </button>
+
+      <!-- Filter Panel -->
+      @if (filters().filtersOpen) {
+      <div
+        class="absolute z-50 top-12 w-full flex flex-col gap-5 rounded-2xl border border-gray-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:flex sm:flex-row sm:flex-wrap sm:items-end sm:gap-x-6 sm:gap-y-4 shadow-lg shadow-black/5 dark:shadow-white/5">
+
+        <!-- Sources (OR-ed) -->
+        @if (activeChannel()) {
+        <fieldset class="flex flex-col gap-3">
+          <legend class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400"
+            translate="ngelmakTranslation.entities.post.feed.filter.sources.label">
+            Sources
+          </legend>
+          <div class="flex flex-wrap gap-2">
+            <input [id]="'filter-own-channel'" type="checkbox" class="peer sr-only" [checked]="filters().ownChannel"
+              (change)="toggleCheckbox('ownChannel')" />
+            <label [for]="'filter-own-channel'"
+              class="cursor-pointer shrink-0 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 peer-checked:border-green-600 peer-checked:bg-green-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-green-600/50 dark:border-slate-800 dark:bg-slate-900 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-gray-100 dark:peer-checked:border-green-400 dark:peer-checked:bg-green-400 dark:peer-checked:text-slate-950"
+              translate="ngelmakTranslation.entities.post.feed.filter.sources.ownChannel">
+              My channel
+            </label>
+
+            <input [id]="'filter-subscribed'" type="checkbox" class="peer sr-only" [checked]="filters().subscribed"
+              (change)="toggleCheckbox('subscribed')" />
+            <label [for]="'filter-subscribed'"
+              class="cursor-pointer shrink-0 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 peer-checked:border-green-600 peer-checked:bg-green-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-green-600/50 dark:border-slate-800 dark:bg-slate-900 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-gray-100 dark:peer-checked:border-green-400 dark:peer-checked:bg-green-400 dark:peer-checked:text-slate-950"
+              translate="ngelmakTranslation.entities.post.feed.filter.sources.subscribed">
+              Subscribed
+            </label>
+
+            <input [id]="'filter-notify'" type="checkbox" class="peer sr-only" [checked]="filters().notify"
+              (change)="toggleCheckbox('notify')" />
+            <label [for]="'filter-notify'"
+              class="cursor-pointer shrink-0 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 peer-checked:border-green-600 peer-checked:bg-green-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-green-600/50 dark:border-slate-800 dark:bg-slate-900 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-gray-100 dark:peer-checked:border-green-400 dark:peer-checked:bg-green-400 dark:peer-checked:text-slate-950"
+              translate="ngelmakTranslation.entities.post.feed.filter.sources.notify">
+              Notify
+            </label>
+          </div>
+        </fieldset>
+        }
+
+        <!-- Date range -->
+        <div class="grid w-full grid-cols-2 gap-3">
+          <div class="flex flex-col gap-2 relative">
+            <!-- Click label to open -->
+            <div (click)="toggleDateRange('from')"
+              class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 cursor-pointer hover:text-gray-700 dark:hover:text-gray-200"
+              translate="ngelmakTranslation.entities.post.feed.filter.date.from">
+              From
+            </div>
+
+            <div class="flex min-h-9 items-center text-sm">
+              @if (filters().from) {
+              <span class="font-medium tabular-nums text-gray-900 dark:text-gray-100">
+                {{ filters().from | date:'yyyy-MM-dd' }}
+              </span>
+              } @else {
+              <span class="text-gray-400 dark:text-gray-500"
+                translate="ngelmakTranslation.entities.post.feed.filter.date.anydate">Any date</span>
+              }
+            </div>
+
+            <!-- Show only if focused -->
+            @if (filters().focusedField === 'from') {
+            <div class="absolute z-50 top-8">
+              <app-calendar-picker [initialDate]="filters().from" [minDate]="null"
+                (dateChange)="updateDate('from', $event)">
+              </app-calendar-picker>
+            </div>
+            }
+          </div>
+          <div class="flex flex-col gap-2 relative">
+            <!-- Click label to open -->
+            <div (click)="toggleDateRange('to')"
+              class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 cursor-pointer hover:text-gray-700 dark:hover:text-gray-200"
+              translate="ngelmakTranslation.entities.post.feed.filter.date.to">
+              To
+            </div>
+
+            <div class="flex min-h-9 items-center text-sm">
+              @if (filters().to) {
+              <span class="font-medium tabular-nums text-gray-900 dark:text-gray-100">
+                {{ filters().to | date:'yyyy-MM-dd' }}
+              </span>
+              } @else {
+              <span class="text-gray-400 dark:text-gray-500"
+                translate="ngelmakTranslation.entities.post.feed.filter.date.anydate">Any date</span>
+              }
+            </div>
+
+            <!-- Show only if focused -->
+            @if (filters().focusedField === 'to') {
+            <div class="absolute z-50 top-8 right-0">
+              <app-calendar-picker [initialDate]="filters().to" [minDate]="filters().from"
+                (dateChange)="updateDate('to', $event)">
+              </app-calendar-picker>
+            </div>
+            }
+          </div>
+        </div>
+
+        <!-- Sorts -->
+        <div class="flex flex-wrap gap-2">
+          <input id="filter-sort-newest" type="checkbox" class="peer sr-only"
+            [checked]="filters().sorts.includes('newest')"
+            (change)="toggleSort('newest', $any($event.target).checked)" />
+          <label for="filter-sort-newest"
+            class="cursor-pointer shrink-0 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 peer-checked:border-green-600 peer-checked:bg-green-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-green-600/50 dark:border-slate-800 dark:bg-slate-900 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-gray-100 dark:peer-checked:border-green-400 dark:peer-checked:bg-green-400 dark:peer-checked:text-slate-950"
+            translate="ngelmakTranslation.entities.post.feed.filter.sorts.newest">
+            Newest
+          </label>
+
+          <input id="filter-sort-popular" type="checkbox" class="peer sr-only"
+            [checked]="filters().sorts.includes('popular')"
+            (change)="toggleSort('popular', $any($event.target).checked)" />
+          <label for="filter-sort-popular"
+            class="cursor-pointer shrink-0 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 peer-checked:border-green-600 peer-checked:bg-green-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-green-600/50 dark:border-slate-800 dark:bg-slate-900 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-gray-100 dark:peer-checked:border-green-400 dark:peer-checked:bg-green-400 dark:peer-checked:text-slate-950"
+            translate="ngelmakTranslation.entities.post.feed.filter.sorts.popular">
+            Most popular
+          </label>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex w-full gap-2 sm:ml-auto sm:w-auto">
+          <button type="button"
+            class="flex-1 rounded-full border border-gray-200 bg-white px-5 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:border-slate-800 dark:bg-slate-900 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-gray-100 sm:flex-none"
+            translate="ngelmakTranslation.entities.post.feed.filter.actions.reset">
+            Reset
+          </button>
+          <button type="button" (click)="applyFilters()"
+            class="flex-1 rounded-full border border-green-600 bg-green-600 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-green-700 dark:border-green-400 dark:bg-green-400 dark:text-slate-950 dark:hover:bg-green-300 sm:flex-none"
+            translate="ngelmakTranslation.entities.post.feed.filter.actions.apply">
+            Apply
+          </button>
+        </div>
+      </div>
+      }
+    </div>
+  </section>
+
+  <div class="min-h-screen">
+    <router-outlet></router-outlet>
+  </div>
+</div>
